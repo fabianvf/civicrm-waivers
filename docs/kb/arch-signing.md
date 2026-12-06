@@ -43,6 +43,10 @@ live in the API, never only in the browser.
   `waiver_signature`. Rotating CiviCRM's JWT key breaks every link sent.
 - **Everything printed from a record is escaped** (`|escape` in both
   templates, including `{ts}` parameters). Signers type it.
+- **Templates are wrapped in `{crmScope extensionKey="waivers"}`.** Nothing
+  sets an extension's translation domain for its templates otherwise, so
+  `{ts}` would look only in core's translations (checked in CiviCRM
+  6.21's `block.ts.php`, 2026-12-06).
 
 ## GOTCHA
 

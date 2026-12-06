@@ -1,4 +1,6 @@
 {* Writing a waiver's wording (CRM_Waivers_Form_Version). *}
+{* {ts} only looks in this extension's translations inside crmScope. *}
+{crmScope extensionKey="waivers"}
 <div class="crm-block crm-form-block crm-waivers-version-form">
   {if $published}
     <div class="help">
@@ -23,3 +25,4 @@
   <p><a href="{$versionsUrl}">{ts}All versions of this waiver{/ts}</a></p>
   <div class="crm-submit-buttons">{include file="CRM/common/formButtons.tpl" location="bottom"}</div>
 </div>
+{/crmScope}

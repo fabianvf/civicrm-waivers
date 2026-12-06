@@ -1,4 +1,6 @@
 {* A signature as it was signed (CRM_Waivers_Page_Copy). *}
+{* {ts} only looks in this extension's translations inside crmScope. *}
+{crmScope extensionKey="waivers"}
 <div class="crm-waivers-copy">
   {if !$copy.record_intact || !$copy.text_intact}
     <div class="messages status crm-error">
@@ -39,3 +41,4 @@
     {ts}Signature hash (SHA-256):{/ts} <code>{$copy.record_hash|escape}</code>
   </p>
 </div>
+{/crmScope}

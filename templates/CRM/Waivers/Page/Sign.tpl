@@ -1,4 +1,6 @@
 {* The signing form (CRM_Waivers_Page_Sign; js/sign.js posts it). *}
+{* {ts} only looks in this extension's translations inside crmScope. *}
+{crmScope extensionKey="waivers"}
 <div class="crm-waivers-sign">
   {if $waiver.description}<p class="crm-waivers-description">{$waiver.description|escape|nl2br}</p>{/if}
   <form id="crm-waivers-form" novalidate>
@@ -72,3 +74,4 @@
   </form>
   <div id="crm-waivers-done" class="messages status" hidden></div>
 </div>
+{/crmScope}

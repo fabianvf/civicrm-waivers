@@ -50,7 +50,13 @@ show exactly what someone agreed to, and that nothing has changed since.
 - **A published version never changes.** `CRM_Waivers_BAO_WaiverVersion`
   refuses any edit or delete once `starts` is set, through every API and
   form, and sets `text_hash` and `guardian_text_hash` itself (it drops any
-  passed in). The only way around it is SQL, which the hashes then expose.
+  passed in). The only way around it is SQL.
+- **The hashes show changes made through CiviCRM, not by whoever holds the
+  database**: nothing secret goes into them, so a record can be edited and
+  its hash recomputed. What can't be rewritten is the copy outside the
+  database: the signer's email carries the record's hash
+  (`{waiver.recordHash}`, in `waivers.php`). Don't describe the hashes as
+  more than that (the README did until 2026-12-06).
   `tests/e2e.php` deletes its own published versions with SQL for that
   reason.
 - **The version in force is the latest whose `starts` is on or before
