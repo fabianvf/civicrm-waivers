@@ -1,0 +1,38 @@
+# What the KB governs in this repo. Article format: SPEC.md in fabianvf/kb-compile.
+
+kb_dir: docs/kb
+
+# The whole extension is what runs: a CiviCRM extension keeps its code at the
+# top level (waivers.php, info.xml) and in civix's folders. tests/ and docs/
+# are not production (tests by test_rules below; docs has no listed extension).
+prod_roots:
+  - CRM
+  - Civi
+  - schema
+  - managed
+  - ang
+  - afformEntities
+  - templates
+  - xml
+  - js
+  - waivers.php
+  - waivers.civix.php
+  - info.xml
+
+# .html is FormBuilder forms (ang/*.aff.html); .tpl Smarty templates; .xml
+# the menu and info.xml. Not .json: FormBuilder metadata beside its .aff.html.
+# Not .css: one plain stylesheet.
+prod_extensions: [.php, .html, .tpl, .xml, .js]
+
+# Articles may cite files they do not own.
+path_extensions: [.php, .html, .tpl, .xml, .js, .json, .css, .md, .sh, .dist, .yml, .yaml]
+
+article_types:
+  arch: arch
+
+test_rules:
+  dir_substrings: [tests/]
+  base_suffixes: [Test.php]
+
+not_repo_paths: {}
+generated_paths: {}

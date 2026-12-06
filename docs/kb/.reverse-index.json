@@ -1,0 +1,234 @@
+{
+ "_generated_by": "kb graph --write",
+ "_what": "source path -> {articles that document it, tests that exercise it}. Answers \"I touched this file: what do I read, and where do the test updates go?\" `tests` is derived from real imports and exact stem reconstruction, never filename similarity. `articleTests` lists the subsystem-level guards each article names, which no single file imports. Generated: do not hand-edit.",
+ "owners": {
+  "CRM/Waivers/BAO/Waiver.php": {
+   "articles": [
+    "arch-records"
+   ],
+   "tests": []
+  },
+  "CRM/Waivers/BAO/WaiverVersion.php": {
+   "articles": [
+    "arch-records"
+   ],
+   "tests": []
+  },
+  "CRM/Waivers/DAO/Waiver.php": {
+   "articles": [
+    "arch-records"
+   ],
+   "tests": []
+  },
+  "CRM/Waivers/DAO/WaiverVersion.php": {
+   "articles": [
+    "arch-records"
+   ],
+   "tests": []
+  },
+  "CRM/Waivers/Form/Version.php": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "CRM/Waivers/Page/Copy.php": {
+   "articles": [
+    "arch-signing"
+   ],
+   "tests": []
+  },
+  "CRM/Waivers/Page/Sign.php": {
+   "articles": [
+    "arch-signing"
+   ],
+   "tests": []
+  },
+  "CRM/Waivers/Upgrader.php": {
+   "articles": [
+    "arch-records"
+   ],
+   "tests": []
+  },
+  "Civi/Api4/Action/Waiver/Sign.php": {
+   "articles": [
+    "arch-signing"
+   ],
+   "tests": []
+  },
+  "Civi/Api4/Action/Waiver/Signatures.php": {
+   "articles": [
+    "arch-signing"
+   ],
+   "tests": []
+  },
+  "Civi/Api4/Action/Waiver/Text.php": {
+   "articles": [
+    "arch-signing"
+   ],
+   "tests": []
+  },
+  "Civi/Api4/Waiver.php": {
+   "articles": [
+    "arch-signing"
+   ],
+   "tests": []
+  },
+  "Civi/Api4/WaiverVersion.php": {
+   "articles": [
+    "arch-signing"
+   ],
+   "tests": []
+  },
+  "Civi/Waivers/ClauseText.php": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "Civi/Waivers/Rules.php": {
+   "articles": [
+    "arch-records"
+   ],
+   "tests": []
+  },
+  "Civi/Waivers/Signing.php": {
+   "articles": [
+    "arch-signing"
+   ],
+   "tests": []
+  },
+  "afformEntities/Waiver.php": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afformWaiver.aff.html": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afformWaiver.aff.json": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afsearchWaiverSignatures.aff.html": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afsearchWaiverSignatures.aff.json": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afsearchWaiverVersions.aff.html": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afsearchWaiverVersions.aff.json": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afsearchWaivers.aff.html": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afsearchWaivers.aff.json": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "info.xml": {
+   "articles": [
+    "arch-records"
+   ],
+   "tests": []
+  },
+  "js/sign.js": {
+   "articles": [
+    "arch-signing"
+   ],
+   "tests": []
+  },
+  "managed/Admin.mgd.php": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "managed/Signature.mgd.php": {
+   "articles": [
+    "arch-records"
+   ],
+   "tests": []
+  },
+  "schema/Waiver.entityType.php": {
+   "articles": [
+    "arch-records"
+   ],
+   "tests": []
+  },
+  "schema/WaiverVersion.entityType.php": {
+   "articles": [
+    "arch-records"
+   ],
+   "tests": []
+  },
+  "templates/CRM/Waivers/Form/Version.tpl": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "templates/CRM/Waivers/Page/Copy.tpl": {
+   "articles": [
+    "arch-signing"
+   ],
+   "tests": []
+  },
+  "templates/CRM/Waivers/Page/Sign.tpl": {
+   "articles": [
+    "arch-signing"
+   ],
+   "tests": []
+  },
+  "waivers.civix.php": {
+   "articles": [
+    "arch-records"
+   ],
+   "tests": []
+  },
+  "waivers.php": {
+   "articles": [
+    "arch-records"
+   ],
+   "tests": []
+  },
+  "xml/Menu/waivers.xml": {
+   "articles": [
+    "arch-signing"
+   ],
+   "tests": []
+  }
+ },
+ "articleTests": {
+  "arch-records": [
+   "tests/e2e.php",
+   "tests/unit/RulesTest.php"
+  ]
+ }
+}
