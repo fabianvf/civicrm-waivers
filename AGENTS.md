@@ -51,3 +51,8 @@ For long or multi-step work, `kb task start <slug> --goal "..."`, and
 `kb task commit "..."` after a dead end or a rejected approach. `kb task context`
 gets your place back after compaction. When you finish, `kb task finish` and the
 kb-harvest skill.
+
+## Changelog
+
+`CHANGELOG.md`: add a line under Unreleased for any change a site running
+this would notice. No tags or releases yet, while it is early.
