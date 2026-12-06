@@ -35,23 +35,25 @@ class Signatures extends AbstractAction {
     }
     $today = \CRM_Waivers_BAO_Waiver::today($w);
     $rows = \Civi\Api4\Activity::get(FALSE)
-      ->addSelect('id', 'activity_date_time', 'waiver_signature.expires', 'waiver_signature.children', 'target_contact_id')
+      ->addSelect('id', 'activity_date_time', 'waiver_signature.expires', 'waiver_signature.children', 'target_contact_id', 'waiver_signature.record')
       ->addWhere('activity_type_id:name', '=', 'waiver_signature')
       ->addWhere('waiver_signature.version.waiver_id', '=', $w['id'])
       ->addOrderBy('activity_date_time', 'DESC')
       ->addOrderBy('id', 'DESC')
       ->setLimit($this->limit)
       ->execute();
+    // A signer's contact can be deleted while the signature stays (with no
+    // target); the name they typed is in the record.
     $names = \Civi\Api4\Contact::get(FALSE)
       ->addSelect('display_name')
-      ->addWhere('id', 'IN', array_merge([0], ...array_column((array) $rows, 'target_contact_id')))
+      ->addWhere('id', 'IN', array_merge([0], ...array_map(fn($ids) => (array) $ids, array_column((array) $rows, 'target_contact_id'))))
       ->execute()->indexBy('id')->column('display_name');
     foreach ($rows as $r) {
       $expires = $r['waiver_signature.expires'] ? substr($r['waiver_signature.expires'], 0, 10) : NULL;
       $children = trim((string) $r['waiver_signature.children']);
       $result[] = [
         'id' => $r['id'],
-        'name' => $names[$r['target_contact_id'][0] ?? 0] ?? '',
+        'name' => $names[$r['target_contact_id'][0] ?? 0] ?? (json_decode((string) $r['waiver_signature.record'], TRUE)['signer']['name'] ?? ''),
         'signed' => substr($r['activity_date_time'], 0, 10),
         'expires' => $expires,
         'current' => $expires === NULL || $expires >= $today,

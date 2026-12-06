@@ -96,6 +96,15 @@ final class SignTest extends HeadlessTestCase {
     $this->assertTrue($list[0]['current']);
   }
 
+  public function testSignaturesOfDeletedContactsKeepTheirName(): void {
+    $s = $this->sign();
+    $contactId = Activity::get(FALSE)->addSelect('target_contact_id')->addWhere('id', '=', $s['id'])->execute()->single()['target_contact_id'][0];
+    \Civi\Api4\Contact::delete(FALSE)->addWhere('id', '=', $contactId)->setUseTrash(FALSE)->execute();
+    $list = Waiver::signatures(FALSE)->setName('test-crag')->execute();
+    $this->assertSame([$s['id']], $list->column('id'));
+    $this->assertSame('Ann Signer', $list[0]['name']);
+  }
+
   public function testTheEmailTokens(): void {
     $s = $this->sign();
     $copy = \CRM_Waivers_Page_Copy::load((int) $s['id']);

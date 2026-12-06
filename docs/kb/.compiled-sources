@@ -34,7 +34,7 @@ file Civi/Api4/Action/Waiver/Sign.php
 sha256 1f06bb486c2b9ce132c66febaf6a1908100616ea08299ff075be8de7866a0f52
 end Civi/Api4/Action/Waiver/Sign.php
 file Civi/Api4/Action/Waiver/Signatures.php
-sha256 b078a134ec82dfc53a6632fd950948ede434ee9fd325d44e18899ebb65e62286
+sha256 b583b3c59560573541df2b60265aee242698c3ca60ab9e3619f2308e19ba1b95
 end Civi/Api4/Action/Waiver/Signatures.php
 file Civi/Api4/Action/Waiver/Text.php
 sha256 1e6db37960989eb6015b8fea17ce92804a701246abbd40a877b1fcc3a0afb7c4
