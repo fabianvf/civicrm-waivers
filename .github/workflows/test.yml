@@ -59,6 +59,10 @@ jobs:
           git clone --quiet https://github.com/civicrm/civicrm-standalone.git standalone
           cd standalone
           git checkout --quiet 674abddf9bb9f75fe372194a29c0998feec38c5b
+          # CiviCRM 6.21 caps phpoffice/phpspreadsheet below 5.10, whose
+          # versions Composer blocks over advisories that CiviCRM patches
+          # itself (the package's PATCHES.txt).
+          composer config --json policy.advisories.ignore '["phpoffice/phpspreadsheet"]'
           composer require --no-update civicrm/civicrm-core:6.21.0 civicrm/civicrm-packages:6.21.0
           composer install --no-progress --prefer-dist
           cv core:install --db=mysql://civi:civi@127.0.0.1:3306/civicrm?new_link=true
