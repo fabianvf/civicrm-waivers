@@ -9,8 +9,10 @@
     <div af-join="Email" min="1" max="1">
       <af-field name="email" defn="{required: true, help_post: 'Your signed copy is sent here.'}" />
     </div>
-    <af-field name="birth_date" defn="{label: 'Date of birth'}" />
-    <div af-join="Phone" min="1" max="1">
+    <div crm-waiver-asks="dob">
+      <af-field name="birth_date" defn="{label: 'Date of birth'}" />
+    </div>
+    <div crm-waiver-asks="phone" af-join="Phone" max="1">
       <af-field name="phone" />
     </div>
   </fieldset>

@@ -40,7 +40,12 @@ function waivers_civicrm_enable(): void {
 function waivers_civicrm_permission(array &$permissions): void {
   $permissions['sign waivers'] = [
     'label' => E::ts('Waivers: sign'),
-    'description' => E::ts('Read the waivers in force and sign them. Give this to anonymous users for public signing.'),
+    'description' => E::ts('Read the waivers in force and sign them through the signing form. Give this to anonymous users for public signing.'),
+  ];
+  // Separate, so the form's CAPTCHA can't be got round by calling the API.
+  $permissions['sign waivers through the API'] = [
+    'label' => E::ts('Waivers: sign through the API'),
+    'description' => E::ts('Sign with Waiver.sign, for a site that draws its own signing form. It has none of the form\'s spam protection: give it to anonymous users only if your own form has some.'),
   ];
   $permissions['view waiver signatures'] = [
     'label' => E::ts('Waivers: see who signed'),

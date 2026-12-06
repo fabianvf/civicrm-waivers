@@ -152,6 +152,12 @@
    ],
    "tests": []
   },
+  "ang/afWaivers/crmWaiverAsks.directive.js": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
   "ang/afWaivers/crmWaiverSign.component.js": {
    "articles": [
     "arch-admin"

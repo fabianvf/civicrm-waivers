@@ -17,5 +17,6 @@ return [
     'af-waiver-clauses' => 'E',
     'crm-waiver-text' => 'E',
     'crm-waiver-sign' => 'E',
+    'crm-waiver-asks' => 'A',
   ],
 ];

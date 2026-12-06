@@ -5,6 +5,14 @@ everything is under Unreleased until the first tag.
 
 ## Unreleased
 
+### Changed
+
+- `Waiver.sign` needs the new permission "sign waivers through the API";
+  "sign waivers" now covers only the signing form, so a CAPTCHA on the form
+  can't be got round. A site signing through the API must grant it.
+- The signing form shows the date of birth and phone only for a waiver
+  that asks for them (`crm-waiver-asks`).
+
 ### Added
 
 - Waivers and their versions. A version can't change or be deleted once

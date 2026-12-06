@@ -55,6 +55,17 @@ that draw their own form outside FormBuilder use `Waiver.text` and
   checks both.
 - **A form made for one waiver signs only that one**: a `waiver` attribute
   on the sign element wins over the name the browser sends.
+- **Signing through the form and through the API are separate
+  permissions.** "sign waivers" (anonymous) allows the form and
+  `Waiver.text`, which the elements call; `Waiver.sign` needs "sign waivers
+  through the API". With one permission, a CAPTCHA on the form was no use:
+  anyone could call the API instead (found in review, 2026-12-06).
+  `PermissionTest` checks it.
+- **A field the waiver doesn't ask for must leave the form, not hide.**
+  `crm-waiver-asks` (`ang/afWaivers/crmWaiverAsks.directive.js`) works like
+  `ng-if`. Hiding (and even disabling) kept the field in AngularJS's
+  validation, and a contact's phone is always required, so a waiver that
+  asks no phone could not be submitted, with no message (2026-12-06).
 - **Refusals are thrown with `show_detailed_error`**
   (`Signing::refuseUnless`). Through `Waiver.sign`, CiviCRM's API would
   otherwise show a signer without "view debug output" only "Unknown

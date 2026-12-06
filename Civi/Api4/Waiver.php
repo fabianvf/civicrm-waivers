@@ -38,7 +38,9 @@ class Waiver extends Generic\DAOEntity {
       'default' => ['administer waivers'],
       'get' => [['administer waivers', 'view waiver signatures']],
       'text' => ['sign waivers'],
-      'sign' => ['sign waivers'],
+      // Not "sign waivers": the form's CAPTCHA would be no use if anyone
+      // who can open the form could call this instead.
+      'sign' => ['sign waivers through the API'],
       'signatures' => ['view waiver signatures'],
     ];
   }

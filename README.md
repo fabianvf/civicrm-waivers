@@ -37,9 +37,10 @@ Status: alpha. Used on one site's test install so far.
 ## Requirements
 
 CiviCRM 6.21 or later, with FormBuilder and SearchKit (both ship with
-CiviCRM). PHP 8.1 or later. It only uses CiviCRM's own pages, so it should
-work the same on Drupal, WordPress, Joomla or Standalone; so far it has
-only been tried on Drupal 11.
+CiviCRM). PHP 8.1 or later. It only uses CiviCRM's own pages and forms,
+so it should work the same on Drupal, WordPress, Joomla or Standalone. Its
+tests run on CiviCRM Standalone; the signing form has been used in a
+browser on Drupal 11.
 
 ## Install
 
@@ -51,7 +52,7 @@ enable it:
     cv ext:enable waivers
 
 Then give anonymous (and authenticated) users the permission
-**Waivers: sign**, so the public can use the signing page.
+**Waivers: sign**, so the public can use the signing form.
 
 ## Use
 
@@ -92,8 +93,10 @@ signer's contact fields between them:
 The signer is the form's contact (Individual1, or whichever the
 signature element's `signer` names), so FormBuilder's own duplicate
 matching finds them. Their name, email, date of birth and phone are that
-contact's fields. Submitting the form checks everything again on the
-server and, if anything is wrong, saves nothing.
+contact's fields. The date of birth and phone are wrapped in
+`crm-waiver-asks="dob"` and `crm-waiver-asks="phone"`, so they appear only
+for a waiver that asks for them. Submitting the form checks everything
+again on the server and, if anything is wrong, saves nothing.
 
 Because it is a FormBuilder form, you can copy it and change the layout,
 make a form for one waiver (set `waiver="<name>"` on both elements), or put
@@ -101,10 +104,17 @@ the elements in another form, like an event registration.
 
 **Spam.** A public form can be abused. Add FormBuilder's reCAPTCHA
 element to the form (the reCAPTCHA extension ships with CiviCRM), and
-consider an extension that limits requests, such as Firewall.
+consider an extension that limits requests, such as Firewall. Signing
+through the API (`Waiver.sign`) needs its own permission, so a CAPTCHA on
+the form can't be got round by calling the API.
 
-Permissions: **Waivers: sign**, **Waivers: see who signed**, and
-**Waivers: administer** (implied by "administer CiviCRM").
+Permissions:
+
+- **Waivers: sign**: the signing form. Give it to anonymous users.
+- **Waivers: sign through the API**: `Waiver.sign`, for a site with its
+  own signing form. It has none of the form's spam protection.
+- **Waivers: see who signed**.
+- **Waivers: administer** (implied by "administer CiviCRM").
 
 ### How long signatures are kept
 
