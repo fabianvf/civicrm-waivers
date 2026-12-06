@@ -23,8 +23,8 @@ jobs:
           apt-get update -qq && apt-get install -qq -y unzip >/dev/null
           curl -fsSL -o /usr/local/bin/composer https://getcomposer.org/download/2.9.2/composer.phar
           chmod +x /usr/local/bin/composer
-      # The lock is resolved on PHP 8.5; older PHP gets its own resolution.
-      - run: composer update --no-progress --prefer-dist
+      # The lock is resolved for PHP 8.1 (config.platform), so it installs on all.
+      - run: composer install --no-progress --prefer-dist
       - run: vendor/bin/phpunit
 
   headless:
