@@ -77,6 +77,8 @@ class CRM_Waivers_Page_Copy extends CRM_Core_Page {
     return [
       'subject' => $a['subject'],
       'record' => $record,
+      // For people; the record keeps the exact time with its offset.
+      'signed' => empty($record['signed_at']) ? '' : (new \DateTimeImmutable($record['signed_at']))->format('F j, Y, g:i a T'),
       'version' => $version,
       'clauses' => $version ? Rules::clauses($version, $withGuardian) : [],
       'record_intact' => hash_equals((string) $a['waiver_signature.record_hash'], Rules::recordHash($json)),

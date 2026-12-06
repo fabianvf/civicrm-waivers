@@ -25,3 +25,47 @@
 .crm-waivers-copy code {
   word-break: break-all;
 }
+.crm-waivers-clauses h3 {
+  margin: 0;
+  font-size: 1.05em;
+}
+.crm-waivers-sign label {
+  display: block;
+}
+.crm-waivers-sign input[type="text"],
+.crm-waivers-sign input[type="email"],
+.crm-waivers-sign input[type="tel"],
+.crm-waivers-sign input[type="date"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.crm-waivers-initial {
+  max-width: 10em;
+}
+.crm-waivers-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16em), 1fr));
+  gap: 0.75em 1em;
+  margin-bottom: 0.75em;
+}
+.crm-waivers-sign label.crm-waivers-check {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  margin: 0.75em 0;
+}
+.crm-waivers-sign fieldset {
+  min-width: 0;
+  margin: 1.5em 0;
+}
+.crm-waivers-sign .description {
+  display: block;
+  font-weight: normal;
+  opacity: 0.75;
+  font-size: 0.9em;
+}
+#crm-waivers-submit {
+  margin: 0.75em 0;
+}

@@ -28,7 +28,7 @@
   {/if}
   <dl class="crm-waivers-signed">
     <dt>{ts}Signed{/ts}</dt><dd>{$copy.record.signature|escape}</dd>
-    <dt>{ts}When{/ts}</dt><dd>{$copy.record.signed_at|escape}</dd>
+    <dt>{ts}When{/ts}</dt><dd>{$copy.signed|escape}</dd>
     <dt>{ts}Email{/ts}</dt><dd>{$copy.record.signer.email|escape}</dd>
     {if $copy.record.signer.dob}<dt>{ts}Born{/ts}</dt><dd>{$copy.record.signer.dob|escape}</dd>{/if}
     {if $copy.record.signer.emergency_name}<dt>{ts}Emergency contact{/ts}</dt><dd>{$copy.record.signer.emergency_name|escape}, {$copy.record.signer.emergency_phone|escape}</dd>{/if}
