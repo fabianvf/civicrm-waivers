@@ -85,6 +85,14 @@ final class RulesTest extends TestCase {
     }
   }
 
+  public function testDeletableFrom(): void {
+    $this->assertNull(Rules::deletableFrom(NULL, '2027-05-01', '2027-12-31', [], 18), 'no setting keeps it forever');
+    $this->assertSame('2034-01-01', Rules::deletableFrom(6, '2027-05-01', '2027-12-31', [], 18), 'counted from the day it runs out');
+    $this->assertSame('2033-05-02', Rules::deletableFrom(6, '2027-05-01', NULL, [], 18), 'from signing if it never runs out');
+    $this->assertSame('2041-03-02', Rules::deletableFrom(3, '2027-05-01', '2027-12-31', ['2010-01-01', '2020-03-01'], 18), 'from the youngest child coming of age');
+    $this->assertSame('2034-01-01', Rules::deletableFrom(6, '2027-05-01', '2027-12-31', ['2009-01-01'], 18), 'an older child changes nothing');
+  }
+
   public function testAgeOn(): void {
     $this->assertSame(17, Rules::ageOn('2010-06-02', '2028-06-01'));
     $this->assertSame(18, Rules::ageOn('2010-06-02', '2028-06-02'));

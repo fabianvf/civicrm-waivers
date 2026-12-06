@@ -119,6 +119,13 @@ return [
       'description' => E::ts('"never"; "year" (to December 31); "MM-DD" (to the next such date, like "03-31"); or an ISO 8601 period from signing, like "P1Y"'),
       'input_attrs' => ['maxlength' => 32],
     ],
+    'keep_years' => [
+      'title' => E::ts('Keep signatures for (years)'),
+      'sql_type' => 'int unsigned',
+      'input_type' => 'Number',
+      'description' => E::ts('Delete each signature this many years after it runs out, or after the youngest child signed for comes of age if that is later. Empty: keep them forever. Deleted signatures cannot be recovered.'),
+      'add' => '0.1',
+    ],
     'timezone' => [
       'title' => E::ts('Time zone'),
       'sql_type' => 'varchar(64)',

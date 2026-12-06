@@ -61,7 +61,8 @@ Then give anonymous (and authenticated) users the permission
    `civicrm/waiver?name=<name>`), and how signing works: the age of
    majority, how many children someone can sign for (0 for none), which
    details to ask, whether to keep the signer's IP address and browser,
-   how long a signature lasts, and the time zone dates are counted in.
+   how long a signature lasts, the time zone dates are counted in, and how
+   long to keep signatures (see "How long signatures are kept").
 2. **Versions > New version**: the heading, an introduction, the clauses,
    the clauses for guardians, and the agreement above the signature. Type
    each clause as a line `## Title` followed by its text. Save it as a
@@ -76,6 +77,21 @@ Then give anonymous (and authenticated) users the permission
 
 Permissions: **Waivers: sign**, **Waivers: see who signed**, and
 **Waivers: administer** (implied by "administer CiviCRM").
+
+### How long signatures are kept
+
+Forever, unless you set a waiver's **keep signatures for** a number of
+years. Then the daily scheduled job "Delete old waiver signatures" deletes
+each signature that many years after it runs out (after it was signed, if
+it never runs out), or after the youngest child it covers comes of age, if
+that is later. A child can usually bring a claim for some time after they
+come of age, which is why their signatures are kept longer. The deletion
+can't be undone; the signers' contacts stay.
+
+How long you should keep them is a question for your lawyer: long enough
+to defend a claim, and no longer than you need, which data protection law
+may also require. `cv api3 Job.waiverpurge dry_run=1` shows how many each
+waiver would delete today.
 
 ### What a signature records
 

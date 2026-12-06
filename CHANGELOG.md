@@ -18,5 +18,8 @@ everything is under Unreleased until the first tag.
 - Admin pages under Administer > Waivers: waivers, versions (clauses typed
   as `## Title` blocks) and signatures.
 - Tokens `{waiver.copyUrl}`, `{waiver.goodThrough}` and `{waiver.recordHash}`.
+- Retention: a waiver's "keep signatures for" (years), and a daily job
+  that deletes signatures past it, counting from the later of expiry and
+  the youngest child coming of age.
 - Permissions "sign waivers", "view waiver signatures" and "administer
   waivers".

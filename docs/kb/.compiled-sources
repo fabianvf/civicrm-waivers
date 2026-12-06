@@ -22,8 +22,11 @@ file CRM/Waivers/Page/Sign.php
 sha256 6057637b4bc7867a01897678a66224100e9a8cd2a21fecb1fcd5da8411ab94ef
 end CRM/Waivers/Page/Sign.php
 file CRM/Waivers/Upgrader.php
-sha256 c327417d20f1228f73004afb08c4e6cddd5fa6ce80f3eed2b463d9f8125b7d2f
+sha256 026d03dde2440cde2a8645c86bfd116b287c6f6b7fad441985cdd2982d54868b
 end CRM/Waivers/Upgrader.php
+file Civi/Api4/Action/Waiver/Purge.php
+sha256 8d91c586cff569a077124296dba6c04e985c727674190457de25208904793d7d
+end Civi/Api4/Action/Waiver/Purge.php
 file Civi/Api4/Action/Waiver/Sign.php
 sha256 31151e90c0e6b2f619743b1be1047324a1691a50a8ae3e134368381368a9d240
 end Civi/Api4/Action/Waiver/Sign.php
@@ -34,7 +37,7 @@ file Civi/Api4/Action/Waiver/Text.php
 sha256 1e6db37960989eb6015b8fea17ce92804a701246abbd40a877b1fcc3a0afb7c4
 end Civi/Api4/Action/Waiver/Text.php
 file Civi/Api4/Waiver.php
-sha256 b0a85076dc80c43ad847dbceb8be4016bd743db7988208512479827246b2d964
+sha256 3a7ab717e810d97ba0a92992c54dc70f79d891d23a0aac5b5859a96a2369e839
 end Civi/Api4/Waiver.php
 file Civi/Api4/WaiverVersion.php
 sha256 b4ab23d74e19f7a7d6e11cc2271b36d8c04a3833428029f2c3c22edf03c94fc4
@@ -43,7 +46,7 @@ file Civi/Waivers/ClauseText.php
 sha256 6436be7d36ccc6b38bfb6d55b45bb42dc0ebaf645566955a139afdb85b3f1f99
 end Civi/Waivers/ClauseText.php
 file Civi/Waivers/Rules.php
-sha256 4e459f7b0ec45d92396437a7411d8310230a9ad4a77c99d5040f0b2d6fc40163
+sha256 d871d0e9acad69a27f3b992f9993358dd093dfb9f7b6e83fc95d990d520eab2c
 end Civi/Waivers/Rules.php
 file Civi/Waivers/Signing.php
 sha256 6cb6b48675f6da6243f5dac108e0f8043158116deb194dd48faa78176fbb9390
@@ -52,7 +55,7 @@ file afformEntities/Waiver.php
 sha256 fd33b9c8770fb1986fc06b514390e27b968804448bda9c6c121c66a4df7ce201
 end afformEntities/Waiver.php
 file ang/afformWaiver.aff.html
-sha256 237b6ac10032a0dbcb7c438fac8beb510f5bfb914c2ebeb4299cbc0c9aebcce0
+sha256 69658ecf33d8b0e053a24ea2cca9f6a6a37aa94bfa11fbf76a1d8e1dc81e2dad
 end ang/afformWaiver.aff.html
 file ang/afformWaiver.aff.json
 sha256 15e02075a58619c215226a4345e8ab19c1725a3045611a2e1bbcc1b69a11470c
@@ -75,6 +78,12 @@ end ang/afsearchWaivers.aff.html
 file ang/afsearchWaivers.aff.json
 sha256 3534d3115e77b53d38cfe13aa0ab1c9f94aa00c52b572afed3b1062fa308a5a4
 end ang/afsearchWaivers.aff.json
+file api/v3/Job/Waiverpurge.mgd.php
+sha256 a590f1a910405ac2c373fd07d3f3773a86812f0954b3be25484f947ca1534865
+end api/v3/Job/Waiverpurge.mgd.php
+file api/v3/Job/Waiverpurge.php
+sha256 8784bfbd22b4f822c3d345071e3e7f20fc0f9e09a931977186614d2183f6ae62
+end api/v3/Job/Waiverpurge.php
 file info.xml
 sha256 929c715d81263dd5076361974ec10fe426dc944222f7f32858e3fdfd88c73642
 end info.xml
@@ -88,7 +97,7 @@ file managed/Signature.mgd.php
 sha256 b4ef5ccbd27f7d5ece9e1ca6c7e810f6425ff883982cddae84aa52dc99971396
 end managed/Signature.mgd.php
 file schema/Waiver.entityType.php
-sha256 f65610ad55d436fe1eaca82925a4c6d15cbb1b5ac35f98ab9a933ec1990114c4
+sha256 ff5c2c39cd47300b7325290c5b5b1a49f7fc7af27577ee75ff4d4c7c51be93f5
 end schema/Waiver.entityType.php
 file schema/WaiverVersion.entityType.php
 sha256 26e389df3697045b60d7e752c0d57833a528f1ee09787d33caa86b8c4630c9bc

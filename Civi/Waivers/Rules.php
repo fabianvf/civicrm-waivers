@@ -111,6 +111,26 @@ final class Rules {
   }
 
   /**
+   * The first day a signature may be deleted (YYYY-MM-DD), or NULL to keep
+   * it forever: $keepYears after the later of the day it runs out (the day
+   * it was signed, if it never does) and the day the youngest child signed
+   * for comes of age. A child's claim usually can't run out before then.
+   *
+   * @param string[] $childDobs
+   */
+  public static function deletableFrom(?int $keepYears, string $signedOn, ?string $expiresOn, array $childDobs, int $adultAge): ?string {
+    if ($keepYears === NULL) {
+      return NULL;
+    }
+    $from = $expiresOn ?? $signedOn;
+    foreach ($childDobs as $dob) {
+      $adult = (new \DateTimeImmutable($dob))->modify("+$adultAge years")->format('Y-m-d');
+      $from = max($from, $adult);
+    }
+    return (new \DateTimeImmutable($from))->modify("+$keepYears years +1 day")->format('Y-m-d');
+  }
+
+  /**
    * Whole years between a YYYY-MM-DD birth date and $on.
    */
   public static function ageOn(string $dob, string $on): int {

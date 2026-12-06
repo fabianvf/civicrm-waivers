@@ -121,6 +121,20 @@ $check(Waiver::text(FALSE)->setName('waivers-e2e')->execute()->single()['version
 $refused(fn() => $sign(), 'changed while you were reading', 'a signature against the old version');
 $check(CRM_Waivers_Page_Copy::load((int) $again['id'])['text_intact'], 'old signatures still verify against their own version');
 
+// Retention. Both signatures ran out three years ago; $s covers an
+// 8-year-old, who comes of age in 10 years, and $again covers nobody.
+$purged = fn(bool $dry) => Waiver::purge(FALSE)->setDryRun($dry)->execute()->indexBy('waiver')['waivers-e2e']['deleted'] ?? NULL;
+$check($purged(TRUE) === NULL, 'without "keep signatures for", nothing is a candidate');
+$longAgo = (new DateTime(CRM_Waivers_BAO_Waiver::today($w)))->modify('-3 years')->format('Y-m-d');
+\Civi\Api4\Activity::update(FALSE)->addWhere('id', 'IN', [$s['id'], $again['id']])->addValue('waiver_signature.expires', $longAgo)->execute();
+Waiver::update(FALSE)->addWhere('id', '=', $w['id'])->addValue('keep_years', 2)->execute();
+$check($purged(TRUE) === 1 && \Civi\Api4\Activity::get(FALSE)->addWhere('id', '=', $again['id'])->execute()->count() === 1, 'a dry run counts one and deletes nothing');
+$check($purged(FALSE) === 1, 'purge deletes the one past its time');
+$left = \Civi\Api4\Activity::get(FALSE)->addWhere('id', 'IN', [$s['id'], $again['id']])->execute()->column('id');
+$check($left === [$s['id']], 'the signature covering a child stays until the child has come of age');
+$job = civicrm_api3('Job', 'waiverpurge', ['dry_run' => 1]);
+$check(!$job['is_error'], 'the scheduled job runs');
+
 $cleanup();
 echo $failures ? "$failures failed\n" : "ok\n";
 exit($failures ? 1 : 0);

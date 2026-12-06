@@ -15,6 +15,7 @@ prod_roots:
   - templates
   - xml
   - js
+  - api
   - waivers.php
   - waivers.civix.php
   - info.xml

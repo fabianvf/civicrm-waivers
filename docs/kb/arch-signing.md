@@ -19,7 +19,8 @@ see_also:
 `Waiver.sign` through CiviCRM's API; `civicrm/waiver/copy?t=<token>` shows
 a signature as signed. Sites that draw their own form call the same three
 actions (`Waiver.text`, `Waiver.sign`, `Waiver.signatures`), so all checks
-live in the API, never only in the browser.
+live in the API, never only in the browser. (`Waiver.purge`, for retention, is in
+arch-records.)
 
 ## INVARIANT
 

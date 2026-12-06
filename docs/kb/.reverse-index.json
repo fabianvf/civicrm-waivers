@@ -50,6 +50,12 @@
    ],
    "tests": []
   },
+  "Civi/Api4/Action/Waiver/Purge.php": {
+   "articles": [
+    "arch-signing"
+   ],
+   "tests": []
+  },
   "Civi/Api4/Action/Waiver/Sign.php": {
    "articles": [
     "arch-signing"
@@ -149,6 +155,18 @@
   "ang/afsearchWaivers.aff.json": {
    "articles": [
     "arch-admin"
+   ],
+   "tests": []
+  },
+  "api/v3/Job/Waiverpurge.mgd.php": {
+   "articles": [
+    "arch-records"
+   ],
+   "tests": []
+  },
+  "api/v3/Job/Waiverpurge.php": {
+   "articles": [
+    "arch-records"
    ],
    "tests": []
   },
