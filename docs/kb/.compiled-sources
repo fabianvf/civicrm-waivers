@@ -31,7 +31,7 @@ file Civi/Api4/Action/Waiver/Purge.php
 sha256 8d91c586cff569a077124296dba6c04e985c727674190457de25208904793d7d
 end Civi/Api4/Action/Waiver/Purge.php
 file Civi/Api4/Action/Waiver/Sign.php
-sha256 31151e90c0e6b2f619743b1be1047324a1691a50a8ae3e134368381368a9d240
+sha256 1f06bb486c2b9ce132c66febaf6a1908100616ea08299ff075be8de7866a0f52
 end Civi/Api4/Action/Waiver/Sign.php
 file Civi/Api4/Action/Waiver/Signatures.php
 sha256 b078a134ec82dfc53a6632fd950948ede434ee9fd325d44e18899ebb65e62286
@@ -52,7 +52,7 @@ file Civi/Waivers/Rules.php
 sha256 d871d0e9acad69a27f3b992f9993358dd093dfb9f7b6e83fc95d990d520eab2c
 end Civi/Waivers/Rules.php
 file Civi/Waivers/Signing.php
-sha256 6cb6b48675f6da6243f5dac108e0f8043158116deb194dd48faa78176fbb9390
+sha256 5e1b65fc5888bc75a3f210d65337b3b422eddcd4f88fba20181e23b24c47e3f8
 end Civi/Waivers/Signing.php
 file afformEntities/Waiver.php
 sha256 fd33b9c8770fb1986fc06b514390e27b968804448bda9c6c121c66a4df7ce201

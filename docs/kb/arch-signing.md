@@ -31,13 +31,14 @@ arch-records.)
   for children); `sign` refuses any other. A version that took over while
   someone was reading refuses them with "the waiver changed", so nobody
   signs text they didn't see.
-- **Every check is in `Waiver.sign`**: initials on every clause (guardian
+- **Every check is in `Civi\Waivers\Signing::check`**, which every way of
+  signing goes through: initials on every clause (guardian
   ones too when there are children), the signer of age and each child not,
   the typed signature equal to the name (case and spaces aside), the
   agreement, the waiver's required fields, the child limit. `js/sign.js`
   only collects and shows messages.
 - **Refusals are thrown with `show_detailed_error`**
-  (`Civi\Waivers\Signing::check`). Without it CiviCRM's API shows a
+  (`Signing::refuseUnless`). Without it CiviCRM's API shows a
   signer without "view debug output" only "Unknown error". The browser sees
   a 500 with the message; that's normal for APIv4 refusals.
 - **The copy link is the only lock on the copy page.** The route is
