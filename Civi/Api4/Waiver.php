@@ -4,12 +4,38 @@ declare(strict_types = 1);
 namespace Civi\Api4;
 
 /**
- * Waiver entity.
+ * A waiver people sign, and the rules for signing it. Its wording is in
+ * WaiverVersion.
  *
- * Provided by the waivers extension.
+ * Besides the usual actions: `text` (the version in force, to show a
+ * signer), `sign`, and `signatures` (who has signed).
  *
+ * @searchable secondary
  * @package Civi\Api4
  */
 class Waiver extends Generic\DAOEntity {
+
+  public static function text($checkPermissions = TRUE): Action\Waiver\Text {
+    return (new Action\Waiver\Text(__CLASS__, __FUNCTION__))->setCheckPermissions($checkPermissions);
+  }
+
+  public static function sign($checkPermissions = TRUE): Action\Waiver\Sign {
+    return (new Action\Waiver\Sign(__CLASS__, __FUNCTION__))->setCheckPermissions($checkPermissions);
+  }
+
+  public static function signatures($checkPermissions = TRUE): Action\Waiver\Signatures {
+    return (new Action\Waiver\Signatures(__CLASS__, __FUNCTION__))->setCheckPermissions($checkPermissions);
+  }
+
+  public static function permissions(): array {
+    return [
+      'meta' => ['access CiviCRM'],
+      'default' => ['administer waivers'],
+      'get' => [['administer waivers', 'view waiver signatures']],
+      'text' => ['sign waivers'],
+      'sign' => ['sign waivers'],
+      'signatures' => ['view waiver signatures'],
+    ];
+  }
 
 }
