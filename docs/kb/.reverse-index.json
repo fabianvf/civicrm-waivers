@@ -305,11 +305,7 @@
  },
  "articleTests": {
   "arch-records": [
-   "tests/e2e.php",
    "tests/unit/RulesTest.php"
-  ],
-  "arch-signing": [
-   "tests/e2e.php"
   ]
  }
 }

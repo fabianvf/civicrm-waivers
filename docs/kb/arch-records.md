@@ -58,8 +58,8 @@ show exactly what someone agreed to, and that nothing has changed since.
   database: the signer's email carries the record's hash
   (`{waiver.recordHash}`, in `waivers.php`). Don't describe the hashes as
   more than that (the README did until 2026-12-06).
-  `tests/e2e.php` deletes its own published versions with SQL for that
-  reason.
+  (The headless tests never need to: each runs in a transaction that is
+  rolled back.)
 - **The version in force is the latest whose `starts` is on or before
   today in the waiver's time zone.** Dates, not times: a version published
   from the command line with "now" was stamped in UTC and the web, in
@@ -93,7 +93,7 @@ show exactly what someone agreed to, and that nothing has changed since.
   reminder's options use values as names.
 - **Declare `is_active` on the activity type.** Disabling the extension
   switches it off and enabling it again left it off (2026-12-06). Signing
-  still worked, so nothing showed it but `tests/e2e.php`, which now checks.
+  still worked, so nothing showed it; `InstallTest` now checks.
 - **Uninstalling keeps everything** (`'cleanup' => 'never'`): signatures
   are records someone may need in court. Their managed rows stay too, so a
   record deleted by hand isn't recreated until its row is removed.

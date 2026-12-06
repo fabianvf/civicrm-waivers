@@ -167,12 +167,22 @@ that draw their own signing form outside FormBuilder and for scripts:
 
 ## Development
 
-    tests/unit.sh                 # unit tests, in a throwaway PHP container
-    cv scr tests/e2e.php          # end to end, on a site with this enabled
+Two PHPUnit suites (PHPUnit 9, which CiviCRM's test harness needs):
 
-The unit tests need no CiviCRM. The end-to-end script makes its own waiver
-and test contacts, checks what is refused and what is kept, and deletes
-them; don't run it on a site with real signers.
+- **Unit tests**, `tests/unit/`: the hashing, expiry and retention rules,
+  in plain PHP. `composer install && vendor/bin/phpunit`, or
+  `tests/unit.sh` for a throwaway PHP container.
+- **Headless tests**, `tests/phpunit/`: CiviCRM's standard extension tests.
+  They install the extension on a scratch database the harness builds
+  itself, and roll each test back. Signing through the API and through
+  the FormBuilder form, every refusal, published versions refusing
+  changes, the signed copy and its hashes, retention, and what installing
+  sets up. They need a CiviCRM site with `cv`, and cv's `TEST_DB_DSN`
+  pointing at an empty database (`cv vars:fill`, then edit it):
+
+      CIVICRM_UF=UnitTests vendor/bin/phpunit -c phpunit.headless.xml.dist
+
+  CI runs them on CiviCRM Standalone (`.github/workflows/test.yml`).
 
 `AGENTS.md` and `docs/kb/` hold how it works and why.
 

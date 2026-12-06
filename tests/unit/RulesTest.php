@@ -3,7 +3,6 @@ declare(strict_types = 1);
 
 namespace Civi\Waivers;
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -73,7 +72,9 @@ final class RulesTest extends TestCase {
     ];
   }
 
-  #[DataProvider('expiries')]
+  /**
+   * @dataProvider expiries
+   */
   public function testExpiresOn(string $expires, string $signedOn, ?string $last): void {
     $this->assertTrue(Rules::validExpires($expires));
     $this->assertSame($last, Rules::expiresOn($expires, $signedOn));

@@ -1,10 +1,12 @@
-# Unit tests and the knowledge base's gates. The end-to-end check needs a
-# CiviCRM site and is run by hand: cv scr tests/e2e.php.
+# The unit tests, the headless tests on CiviCRM Standalone, and the
+# knowledge base's gates.
 name: test
 on:
   push:
     branches: [main]
   pull_request:
+
+permissions: {}
 
 jobs:
   unit:
@@ -15,24 +17,71 @@ jobs:
     container: docker.io/library/php:${{ matrix.php }}-cli
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
       - name: composer
         run: |
           apt-get update -qq && apt-get install -qq -y unzip >/dev/null
           curl -fsSL -o /usr/local/bin/composer https://getcomposer.org/download/2.9.2/composer.phar
           chmod +x /usr/local/bin/composer
-      # The lock is resolved on PHP 8.4; older PHP gets its own resolution.
+      # The lock is resolved on PHP 8.5; older PHP gets its own resolution.
       - run: composer update --no-progress --prefer-dist
-        if: matrix.php != '8.4'
-      - run: composer install --no-progress --prefer-dist
-        if: matrix.php == '8.4'
       - run: vendor/bin/phpunit
+
+  headless:
+    # CiviCRM's standard extension tests (phpunit.headless.xml.dist), on
+    # CiviCRM Standalone with CiviCRM 6.21.0.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, path: waivers }
+      - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+        with:
+          php-version: "8.3"
+          extensions: bcmath, curl, fileinfo, gd, intl, mbstring, mysqli, pdo_mysql, soap, xml, zip
+          tools: composer:2.9.2
+          coverage: none
+      - name: cv
+        run: |
+          sudo curl -fsSL -o /usr/local/bin/cv https://github.com/civicrm/cv/releases/download/v0.3.72/cv-0.3.72.phar
+          echo "b543ab991d041d571f3d0091a9d9dff0bdd2da841b77225667c41a2be9769dc9  /usr/local/bin/cv" | sha256sum -c -
+          sudo chmod +x /usr/local/bin/cv
+      - name: MySQL
+        run: |
+          # The runner's MySQL, root/root.
+          sudo systemctl start mysql.service
+          until sudo mysqladmin ping --silent; do sleep 1; done
+          sudo mysql -uroot -proot -e 'CREATE DATABASE civicrm; CREATE DATABASE civicrm_test;
+            CREATE USER "civi"@"localhost" IDENTIFIED BY "civi"; GRANT ALL ON *.* TO "civi"@"localhost"; FLUSH PRIVILEGES;'
+      - name: CiviCRM Standalone
+        env:
+          COMPOSER_COMPILE: all
+        run: |
+          git clone --quiet https://github.com/civicrm/civicrm-standalone.git standalone
+          cd standalone
+          git checkout --quiet 674abddf9bb9f75fe372194a29c0998feec38c5b
+          composer require --no-update civicrm/civicrm-core:6.21.0 civicrm/civicrm-packages:6.21.0
+          composer install --no-progress --prefer-dist
+          cv core:install --db=mysql://civi:civi@127.0.0.1:3306/civicrm?new_link=true
+      - name: The extension, and a database for its tests
+        run: |
+          mkdir -p standalone/ext
+          cp -r waivers standalone/ext/waivers
+          cd standalone
+          cv vars:fill --quiet
+          sed -i 's#"TEST_DB_DSN": "[^"]*"#"TEST_DB_DSN": "mysql://civi:civi@127.0.0.1:3306/civicrm_test?new_link=true"#' ~/.cv.json
+          grep -q civicrm_test ~/.cv.json
+      - name: Headless tests
+        working-directory: standalone/ext/waivers
+        run: |
+          composer install --no-progress --prefer-dist
+          CIVICRM_UF=UnitTests vendor/bin/phpunit -c phpunit.headless.xml.dist
 
   kb:
     runs-on: ubuntu-24.04
     steps:
       # Both gates ask git what the repo holds, so a full clone.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { fetch-depth: 0 }
+        with: { fetch-depth: 0, persist-credentials: false }
       - name: install kb
         run: |
           curl -fsSL -o /usr/local/bin/kb https://github.com/fabianvf/kb-compile/releases/download/v0.2.0/kb_linux_amd64

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The headless tests: CiviCRM's test harness, on a scratch database it
+     builds itself. Needs cv, with TEST_DB_DSN pointing at that database
+     (see the README, Development):
+       CIVICRM_UF=UnitTests vendor/bin/phpunit -c phpunit.headless.xml.dist
+     PHPUnit 9: CiviCRM's listener, which rolls each test back, only exists
+     for PHPUnit up to 9. -->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="true"
+         failOnWarning="true">
+  <php>
+    <env name="CIVICRM_UF" value="UnitTests"/>
+  </php>
+  <testsuites>
+    <testsuite name="headless">
+      <directory>tests/phpunit</directory>
+    </testsuite>
+  </testsuites>
+  <listeners>
+    <listener class="Civi\Test\CiviTestListener">
+      <arguments/>
+    </listener>
+  </listeners>
+</phpunit>

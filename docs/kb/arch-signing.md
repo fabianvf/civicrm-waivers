@@ -51,7 +51,7 @@ that draw their own form outside FormBuilder use `Waiver.text` and
   a refusal leaves no contact behind. `submit` runs on `civi.afform.submit`
   at priority -100, after FormBuilder's own save (0), for the signer's
   entity only, and records the signature for the contact just saved. It
-  then sets the response's redirect to the signed copy. `tests/e2e.php`
+  then sets the response's redirect to the signed copy. `FormSignTest`
   checks both.
 - **A form made for one waiver signs only that one**: a `waiver` attribute
   on the sign element wins over the name the browser sends.
@@ -100,12 +100,14 @@ that draw their own form outside FormBuilder use `Waiver.text` and
 
 ## VERIFY
 
-    cv scr tests/e2e.php
+    CIVICRM_UF=UnitTests vendor/bin/phpunit -c phpunit.headless.xml.dist
 
-signs through the API and through the form, is refused for each rule
-(and a refused form leaves no contact), opens the copy by its link, edits
-a record and sees it reported as changed, and checks old signatures still
-verify after new wording takes over.
+`SignTest` signs through the API and is refused for each rule, opens the
+copy by its link, edits a record and sees it reported as changed, and
+checks old signatures still verify after new wording takes over.
+`FormSignTest` signs through the form, and checks a refused form leaves no
+contact. Each test runs in a transaction rolled back after it, which
+needs CiviCRM's PHPUnit listener, so PHPUnit 9.
 
 ## SEE ALSO
 

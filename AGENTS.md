@@ -22,12 +22,15 @@ exactly what was signed. Start with `README.md` for what it does.
 
 ## Tests
 
-    tests/unit.sh             # PHPUnit, no CiviCRM needed
-    cv scr tests/e2e.php      # on a site with the extension enabled
+    tests/unit.sh                                                   # no CiviCRM
+    CIVICRM_UF=UnitTests vendor/bin/phpunit -c phpunit.headless.xml.dist
 
-Run both before committing a change to signing or records. The end-to-end
-script makes and deletes its own test data; never on a site with real
-signers.
+Run both before committing a change to signing or records; the README
+says how to give the headless suite a test database. New behaviour gets a
+headless test (`tests/phpunit/Civi/Waivers/`, extending
+`HeadlessTestCase`). Stay on PHPUnit 9: CiviCRM's listener, which rolls
+each headless test back, doesn't exist for 10 and later, and without it
+every test after the first collides with the last one's data.
 
 ## Knowledge base
 
