@@ -1,0 +1,27 @@
+/* The signing page and the signed copy. Plain, so a site's CiviCRM theme
+   shows through. */
+.crm-waivers-clauses {
+  list-style: none;
+  padding: 0;
+}
+.crm-waivers-clauses > li {
+  margin: 0 0 1.25em;
+}
+.crm-waivers-clauses p {
+  margin: 0.25em 0;
+}
+.crm-waivers-muted {
+  opacity: 0.75;
+  font-size: 0.9em;
+}
+.crm-waivers-signed {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25em 1em;
+}
+.crm-waivers-signed dd {
+  margin: 0;
+}
+.crm-waivers-copy code {
+  word-break: break-all;
+}

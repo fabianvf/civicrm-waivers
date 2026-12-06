@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<menu>
+  <item>
+    <path>civicrm/waiver/copy</path>
+    <page_callback>CRM_Waivers_Page_Copy</page_callback>
+    <title>Signed waiver</title>
+    <!-- The signed link (CRM_Waivers_Page_Copy::url) is the only lock. -->
+    <access_arguments>*always allow*</access_arguments>
+    <is_public>true</is_public>
+  </item>
+</menu>
