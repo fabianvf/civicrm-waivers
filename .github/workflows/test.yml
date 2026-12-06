@@ -31,6 +31,9 @@ jobs:
     # CiviCRM's standard extension tests (phpunit.headless.xml.dist), on
     # CiviCRM Standalone with CiviCRM 6.21.0.
     runs-on: ubuntu-24.04
+    env:
+      # cv vars:fill writes its config only to a file named here.
+      CV_CONFIG: /home/runner/.cv.json
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false, path: waivers }
@@ -73,8 +76,8 @@ jobs:
           cp -r waivers standalone/ext/waivers
           cd standalone
           cv vars:fill --quiet
-          sed -i 's#"TEST_DB_DSN": "[^"]*"#"TEST_DB_DSN": "mysql://civi:civi@127.0.0.1:3306/civicrm_test?new_link=true"#' ~/.cv.json
-          grep -q civicrm_test ~/.cv.json
+          sed -i 's#"TEST_DB_DSN": "[^"]*"#"TEST_DB_DSN": "mysql://civi:civi@127.0.0.1:3306/civicrm_test?new_link=true"#' "$CV_CONFIG"
+          grep -q civicrm_test "$CV_CONFIG"
       - name: Headless tests
         working-directory: standalone/ext/waivers
         run: |
