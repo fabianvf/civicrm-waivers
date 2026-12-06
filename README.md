@@ -72,10 +72,36 @@ Then give anonymous (and authenticated) users the permission
    change. On that date it replaces the previous version; signatures made
    under the previous one keep pointing at it. **New version from this**
    starts a draft from a published version's wording.
-4. Link people to the **signing page**. Their signed copy opens from the
-   link in their email.
+4. Link people to the **signing page**. Once they sign, it takes them to
+   their signed copy, which their email also links to.
 5. **Signatures** lists who has signed, with when their signature runs
    out.
+
+### The signing form
+
+The signing page is a FormBuilder form, "Sign a waiver"
+(`civicrm/waiver?name=<name>`). It has two waiver elements, with the
+signer's contact fields between them:
+
+- **Waiver: text and initials** shows the version in force with a box to
+  initial each clause.
+- **Waiver: signature** asks the emergency contact, the children signed
+  for (with the clauses only a guardian initials), the typed name and
+  "I agree".
+
+The signer is the form's contact (Individual1, or whichever the
+signature element's `signer` names), so FormBuilder's own duplicate
+matching finds them. Their name, email, date of birth and phone are that
+contact's fields. Submitting the form checks everything again on the
+server and, if anything is wrong, saves nothing.
+
+Because it is a FormBuilder form, you can copy it and change the layout,
+make a form for one waiver (set `waiver="<name>"` on both elements), or put
+the elements in another form, like an event registration.
+
+**Spam.** A public form can be abused. Add FormBuilder's reCAPTCHA
+element to the form (the reCAPTCHA extension ships with CiviCRM), and
+consider an extension that limits requests, such as Firewall.
 
 Permissions: **Waivers: sign**, **Waivers: see who signed**, and
 **Waivers: administer** (implied by "administer CiviCRM").
@@ -126,15 +152,18 @@ JWT key breaks the links already sent), `{waiver.goodThrough}`, and
 
 ### API
 
-APIv4 entities `Waiver` and `WaiverVersion`, and three actions for sites
-that draw their own signing form:
+APIv4 entities `Waiver` and `WaiverVersion`, and these actions, for sites
+that draw their own signing form outside FormBuilder and for scripts:
 
 - `Waiver.text`: the version in force, with numbered clauses and the two
   hashes a signature must be made against (with and without the guardian
   clauses).
 - `Waiver.sign`: records a signature, or refuses it with a message meant
-  for the signer.
+  for the signer. It checks exactly what the signing form does, and
+  matches the signer by your site's unsupervised dedupe rule.
 - `Waiver.signatures`: who has signed, newest first.
+- `Waiver.purge`: deletes what "keep signatures for" no longer keeps
+  (`dryRun` to count).
 
 ## Development
 

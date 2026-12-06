@@ -32,12 +32,6 @@
    ],
    "tests": []
   },
-  "CRM/Waivers/Page/Sign.php": {
-   "articles": [
-    "arch-signing"
-   ],
-   "tests": []
-  },
   "CRM/Waivers/Page/Version.php": {
    "articles": [
     "arch-admin"
@@ -86,6 +80,12 @@
    ],
    "tests": []
   },
+  "Civi/Waivers/AfformSigning.php": {
+   "articles": [
+    "arch-signing"
+   ],
+   "tests": []
+  },
   "Civi/Waivers/Rules.php": {
    "articles": [
     "arch-records"
@@ -107,6 +107,24 @@
   "afformEntities/WaiverVersion.php": {
    "articles": [
     "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afGuiWaivers.ang.php": {
+   "articles": [
+    "arch-signing"
+   ],
+   "tests": []
+  },
+  "ang/afGuiWaivers/afGuiWaiverSign.html": {
+   "articles": [
+    "arch-signing"
+   ],
+   "tests": []
+  },
+  "ang/afGuiWaivers/afGuiWaiverText.html": {
+   "articles": [
+    "arch-signing"
    ],
    "tests": []
   },
@@ -134,6 +152,36 @@
    ],
    "tests": []
   },
+  "ang/afWaivers/crmWaiverSign.component.js": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afWaivers/crmWaiverSign.html": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afWaivers/crmWaiverState.service.js": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afWaivers/crmWaiverText.component.js": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afWaivers/crmWaiverText.html": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
   "ang/afWaivers/inputType/WaiverClauses.html": {
    "articles": [
     "arch-admin"
@@ -149,6 +197,12 @@
   "ang/afformWaiver.aff.html": {
    "articles": [
     "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afformWaiverSign.aff.html": {
+   "articles": [
+    "arch-signing"
    ],
    "tests": []
   },
@@ -194,12 +248,6 @@
    ],
    "tests": []
   },
-  "js/sign.js": {
-   "articles": [
-    "arch-signing"
-   ],
-   "tests": []
-  },
   "managed/Admin.mgd.php": {
    "articles": [
     "arch-admin"
@@ -225,12 +273,6 @@
    "tests": []
   },
   "templates/CRM/Waivers/Page/Copy.tpl": {
-   "articles": [
-    "arch-signing"
-   ],
-   "tests": []
-  },
-  "templates/CRM/Waivers/Page/Sign.tpl": {
    "articles": [
     "arch-signing"
    ],
@@ -265,6 +307,9 @@
   "arch-records": [
    "tests/e2e.php",
    "tests/unit/RulesTest.php"
+  ],
+  "arch-signing": [
+   "tests/e2e.php"
   ]
  }
 }

@@ -6,47 +6,66 @@ covers:
   - Civi/Api4/WaiverVersion.php
   - Civi/Api4/Action/Waiver/*
   - Civi/Waivers/Signing.php
-  - CRM/Waivers/Page/Sign.php
+  - Civi/Waivers/AfformSigning.php
   - CRM/Waivers/Page/Copy.php
-  - templates/CRM/Waivers/Page/Sign.tpl
   - templates/CRM/Waivers/Page/Copy.tpl
-  - js/sign.js
+  - ang/afformWaiverSign.aff.html
+  - ang/afGuiWaivers.ang.php
+  - ang/afGuiWaivers/*
   - xml/Menu/waivers.xml
 see_also:
   - arch-records
+  - arch-admin
 ---
 # Signing, and the signed copy
 
-`civicrm/waiver?name=<waiver>` shows the version in force and posts to
-`Waiver.sign` through CiviCRM's API; `civicrm/waiver/copy?t=<token>` shows
-a signature as signed. Sites that draw their own form call the same three
-actions (`Waiver.text`, `Waiver.sign`, `Waiver.signatures`), so all checks
-live in the API, never only in the browser. (`Waiver.purge`, for retention, is in
-arch-records.)
+People sign in a FormBuilder form: "Sign a waiver"
+(`ang/afformWaiverSign`, at `civicrm/waiver?name=<waiver>`), or any form
+with the two waiver elements, `<crm-waiver-text>` (the text and its
+initials) and `<crm-waiver-sign>` (emergency contact, children with the
+guardian clauses, signature, "I agree"). The signer is one of the form's
+contacts, named by the sign element's `signer` (Individual1 by default),
+so FormBuilder's contact fields and duplicate matching do that part. The
+elements keep what they collect in the form's "extra" data, the way core's
+reCAPTCHA element does, which is also how a waiver form gets a CAPTCHA.
+
+On the server, `Civi\Waivers\AfformSigning` checks and records it. Sites
+that draw their own form outside FormBuilder use `Waiver.text` and
+`Waiver.sign` instead. Both ways go through `Civi\Waivers\Signing`.
+`civicrm/waiver/copy?t=<token>` shows a signature as signed.
 
 ## INVARIANT
 
-- **A signature is made against a hash, not a version id.** The page sends
+- **Every rule is in `Signing::check`**, which every way of signing goes
+  through: the hash, initials on every clause (guardian ones too when
+  there are children), the signer of age and each child not, the typed
+  signature equal to the name (case and spaces aside), the agreement, the
+  waiver's required details, the child limit. The browser components only
+  collect.
+- **A signature is made against a hash, not a version id.** The form sends
   the hash `Waiver.text` gave it (`hash`, or `guardian_hash` when signing
-  for children); `sign` refuses any other. A version that took over while
-  someone was reading refuses them with "the waiver changed", so nobody
-  signs text they didn't see.
-- **Every check is in `Civi\Waivers\Signing::check`**, which every way of
-  signing goes through: initials on every clause (guardian
-  ones too when there are children), the signer of age and each child not,
-  the typed signature equal to the name (case and spaces aside), the
-  agreement, the waiver's required fields, the child limit. `js/sign.js`
-  only collects and shows messages.
+  for children; `crmWaiverState.updateHash`). A version that took over
+  while someone was reading refuses them with "the waiver changed".
+- **A refused form saves nothing.** `AfformSigning::validate` runs the
+  rules on `civi.afform.validate`, before FormBuilder saves any entity, so
+  a refusal leaves no contact behind. `submit` runs on `civi.afform.submit`
+  at priority -100, after FormBuilder's own save (0), for the signer's
+  entity only, and records the signature for the contact just saved. It
+  then sets the response's redirect to the signed copy. `tests/e2e.php`
+  checks both.
+- **A form made for one waiver signs only that one**: a `waiver` attribute
+  on the sign element wins over the name the browser sends.
 - **Refusals are thrown with `show_detailed_error`**
-  (`Signing::refuseUnless`). Without it CiviCRM's API shows a
-  signer without "view debug output" only "Unknown error". The browser sees
-  a 500 with the message; that's normal for APIv4 refusals.
+  (`Signing::refuseUnless`). Through `Waiver.sign`, CiviCRM's API would
+  otherwise show a signer without "view debug output" only "Unknown
+  error". FormBuilder shows validate's messages in a dialog.
 - **The copy link is the only lock on the copy page.** The route is
   `*always allow*` (`xml/Menu/waivers.xml`); `CRM_Waivers_Page_Copy` accepts
   only a JWT with scope `waiver-copy` naming one activity of type
   `waiver_signature`. Rotating CiviCRM's JWT key breaks every link sent.
-- **Everything printed from a record is escaped** (`|escape` in both
-  templates, including `{ts}` parameters). Signers type it.
+- **Everything printed from a record is escaped**: `|escape` in the copy
+  template (including `{ts}` parameters), Angular's `{{ }}` in the
+  elements. Signers type it.
 - **Templates are wrapped in `{crmScope extensionKey="waivers"}`.** Nothing
   sets an extension's translation domain for its templates otherwise, so
   `{ts}` would look only in core's translations (checked in CiviCRM
@@ -54,28 +73,44 @@ arch-records.)
 
 ## GOTCHA
 
-- **The signer is matched by the site's unsupervised dedupe rule**
-  (usually email). Someone typing another person's email attaches the
-  signature to that contact. The record keeps what was typed, the
-  existing contact's details are not changed, and the IP address and
-  browser are kept if the waiver says so. Confirming by email first is a
-  possible option, not built.
-- **CSS and JS load through `extensionsURL`.** A site whose extensions
-  directory isn't web-served at that URL gets a page whose submit does
-  nothing. That is the site's setup to fix, not this extension's: every
-  extension with assets needs it.
+- **Date inputs in AngularJS hold Date objects**, so a child's date of
+  birth arrives as a midnight-UTC timestamp; `AfformSigning` trims it to
+  the day. The signer's date of birth is FormBuilder's own field.
+- **`Waiver.sign` matches the signer by the site's unsupervised dedupe
+  rule** (usually email). Someone typing another person's email attaches
+  the signature to that contact. The record keeps what was typed, and the
+  IP address and browser if the waiver says so. The FormBuilder form
+  matches the same way, through its `contact-dedupe`.
+- **The waiver's name comes from the address**, `#?name=` or `?name=`,
+  unless an element names it. Both are read, so old `?name=` links work.
+- **CSS and JS load through `extensionsURL`** (the copy page's stylesheet).
+  A site whose extensions directory isn't web-served there gets an
+  unstyled copy. That is the site's setup to fix: every extension with
+  assets needs it.
 - `Waiver.signatures` returns at most `limit` rows (200 by default).
+
+## DECISION
+
+- **Signing is FormBuilder elements, not a page of our own** (Fabian,
+  2026-12-06). The first signing page was a Smarty page with its own JS.
+  As elements, the signer is a normal FormBuilder contact with its
+  duplicate matching, the form can carry core's reCAPTCHA, and a waiver
+  can sit inside another form. Two elements rather than one so the
+  contact fields can sit between the text and the signature.
 
 ## VERIFY
 
     cv scr tests/e2e.php
 
-signs, is refused for each rule, opens the copy by its link, edits a
-record and sees it reported as changed, and checks old signatures still
+signs through the API and through the form, is refused for each rule
+(and a refused form leaves no contact), opens the copy by its link, edits
+a record and sees it reported as changed, and checks old signatures still
 verify after new wording takes over.
 
 ## SEE ALSO
 
-- [arch-records.md](arch-records.md) - what `sign` writes and the rules
-  that make its hashes permanent; `Waiver.text`'s numbering must match
-  `Rules::clauses` or initials land on the wrong clauses.
+- [arch-records.md](arch-records.md) - what `Signing::record` writes and
+  the rules that make its hashes permanent; `Waiver.text`'s numbering must
+  match `Rules::clauses` or initials land on the wrong clauses.
+- [arch-admin.md](arch-admin.md) - owns the `afWaivers` Angular module the
+  signing elements live in, alongside the clause input type.

@@ -69,3 +69,6 @@
 #crm-waivers-submit {
   margin: 0.75em 0;
 }
+.crm-waivers-text {
+  white-space: pre-line;
+}

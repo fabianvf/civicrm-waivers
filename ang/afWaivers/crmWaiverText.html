@@ -1,0 +1,15 @@
+<div class="crm-waivers-sign" ng-if="$ctrl.state.text">
+  <p class="crm-waivers-description" ng-if=":: $ctrl.state.text.description">{{:: $ctrl.state.text.description }}</p>
+  <h2>{{:: $ctrl.state.text.heading }}</h2>
+  <p class="crm-waivers-text" ng-if=":: $ctrl.state.text.intro">{{:: $ctrl.state.text.intro }}</p>
+  <ol class="crm-waivers-clauses">
+    <li ng-repeat="c in $ctrl.state.text.clauses">
+      <h3>{{:: c.number }}. {{:: c.title }}</h3>
+      <p class="crm-waivers-text">{{:: c.text }}</p>
+      <label class="crm-waivers-initial">{{:: $ctrl.ts('Initials') }}
+        <input type="text" class="crm-form-text" ng-model="$ctrl.state.data.initials[c.number]" data-clause="{{:: c.number }}" maxlength="8" autocomplete="off" required>
+      </label>
+    </li>
+  </ol>
+</div>
+<div class="messages status no-popup" ng-if="$ctrl.state.loaded && !$ctrl.state.text">{{:: $ctrl.ts('There is no waiver to sign here.') }}</div>

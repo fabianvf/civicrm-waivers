@@ -1,13 +1,6 @@
 <?xml version="1.0"?>
 <menu>
   <item>
-    <path>civicrm/waiver</path>
-    <page_callback>CRM_Waivers_Page_Sign</page_callback>
-    <title>Sign a waiver</title>
-    <access_arguments>sign waivers</access_arguments>
-    <is_public>true</is_public>
-  </item>
-  <item>
     <path>civicrm/waiver/copy</path>
     <page_callback>CRM_Waivers_Page_Copy</page_callback>
     <title>Signed waiver</title>

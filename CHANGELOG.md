@@ -10,8 +10,12 @@ everything is under Unreleased until the first tag.
 - Waivers and their versions. A version can't change or be deleted once
   published, and the one in force is the latest that has started, by date
   in the waiver's time zone.
-- Signing: `Waiver.text`, `Waiver.sign` and `Waiver.signatures`, and a
-  signing page at `civicrm/waiver?name=<waiver>`.
+- Signing in FormBuilder: elements "Waiver: text and initials" and
+  "Waiver: signature", and a form using them at
+  `civicrm/waiver?name=<waiver>`. The signer is the form's contact; the
+  form can carry FormBuilder's reCAPTCHA.
+- `Waiver.text`, `Waiver.sign` and `Waiver.signatures`, for signing forms
+  outside FormBuilder.
 - Signatures as "Waiver signed" activities holding the signed record and
   its SHA-256; a signed copy at `civicrm/waiver/copy` that checks both
   hashes; an email to the signer with a link to it and the record's hash.

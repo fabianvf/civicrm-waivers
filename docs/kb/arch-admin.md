@@ -55,6 +55,10 @@ read only, and "New version from this".
   (`#?waiver_id=3`). An `EntityRef` filter marked required ignored it and
   showed nothing; a `Select` works, which is why `WaiverVersion.waiver_id`
   has a pseudoconstant (2026-12-06).
+- **`afWaivers` holds the signing elements too** (`crmWaiverText`,
+  `crmWaiverSign`, and the `crmWaiverState` they share; see arch-signing).
+  Its `exports` list is what makes FormBuilder load the module on a form
+  that uses an element: a new element must be added there.
 - **An input type needs both templates** (`template` and
   `admin_template`, `ang/afWaivers/inputType/`), and the extension needs
   the `ang-php` mixin for `ang/afWaivers.ang.php` to load.

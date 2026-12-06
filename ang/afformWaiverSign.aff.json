@@ -1,0 +1,9 @@
+{
+  "type": "form",
+  "title": "Sign a waiver",
+  "description": "Signs the waiver named in the address: civicrm/waiver#?name=<waiver> (or ?name=). Copy it in FormBuilder to change the layout, add a CAPTCHA, or make a form for one waiver.",
+  "server_route": "civicrm/waiver",
+  "is_public": true,
+  "permission": ["sign waivers"],
+  "submit_enabled": true
+}

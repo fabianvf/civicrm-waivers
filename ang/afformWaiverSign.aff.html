@@ -1,0 +1,19 @@
+<af-form ctrl="afform">
+  <af-entity type="Individual" name="Individual1" label="You" actions="{create: true, update: false}" security="FBAC" url-autofill="0" autofill="user" contact-dedupe="Individual.Unsupervised" />
+  <crm-waiver-text></crm-waiver-text>
+  <fieldset af-fieldset="Individual1" class="af-container" af-title="Your details">
+    <div class="af-container af-layout-inline">
+      <af-field name="first_name" defn="{required: true}" />
+      <af-field name="last_name" defn="{required: true}" />
+    </div>
+    <div af-join="Email" min="1" max="1">
+      <af-field name="email" defn="{required: true, help_post: 'Your signed copy is sent here.'}" />
+    </div>
+    <af-field name="birth_date" defn="{label: 'Date of birth'}" />
+    <div af-join="Phone" min="1" max="1">
+      <af-field name="phone" />
+    </div>
+  </fieldset>
+  <crm-waiver-sign signer="Individual1"></crm-waiver-sign>
+  <button class="af-button btn btn-primary" crm-icon="fa-file-signature" ng-click="afform.submit()">Sign</button>
+</af-form>

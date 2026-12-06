@@ -102,8 +102,25 @@ $again = $sign();
 $a = \Civi\Api4\Activity::get(FALSE)->addSelect('target_contact_id')->addWhere('id', 'IN', [$s['id'], $again['id']])->execute()->column('target_contact_id');
 $check($a[0] === $a[1], 'signing again with the same email finds the same contact');
 
+// The FormBuilder form: the signer is its Individual1, the rest is "extra".
+$formSign = fn(array $waiver) => \Civi\Api4\Afform::submit(FALSE)->setName('afformWaiverSign')->setValues([
+  'Individual1' => [['fields' => ['first_name' => 'Waivers E2E', 'last_name' => 'Former', 'birth_date' => $adultDob],
+    'joins' => ['Email' => [['email' => 'former@waivers-e2e.invalid']], 'Phone' => [['phone' => '555-0102']]]]],
+  'extra' => ['waiver' => $waiver + ['name' => 'waivers-e2e', 'hash' => $t['hash'], 'initials' => [1 => 'WF', 2 => 'WF'],
+    'emergency_name' => 'Someone', 'emergency_phone' => '555-0103', 'signature' => 'Waivers E2E Former', 'agree' => TRUE]],
+])->execute()->first();
+$formerContacts = fn() => \Civi\Api4\Email::get(FALSE)->addWhere('email', '=', 'former@waivers-e2e.invalid')->execute()->count();
+$refused(fn() => $formSign(['agree' => FALSE]), 'Tick the box', 'the form refuses a signature it would refuse through the API');
+$check($formerContacts() === 0, 'a refused form leaves no contact behind');
+$response = $formSign([]);
+$formerId = \Civi\Api4\Email::get(FALSE)->addSelect('contact_id')->addWhere('email', '=', 'former@waivers-e2e.invalid')->execute()->first()['contact_id'] ?? 0;
+$formerSigned = \Civi\Api4\Activity::get(FALSE)->addWhere('activity_type_id:name', '=', 'waiver_signature')
+  ->addWhere('target_contact_id', 'CONTAINS', $formerId)->execute()->count();
+$check($formerSigned === 1 && str_contains($response['redirect'] ?? '', 'civicrm/waiver/copy'), 'the form signs for the contact it saved, and sends them to their copy');
+
 $list = Waiver::signatures(FALSE)->setName('waivers-e2e')->execute();
-$check($list->count() === 2 && $list[0]['id'] === $again['id'] && $list[1]['children'] === 1 && $list[0]['current'], 'signatures lists both, newest first');
+$check($list->count() === 3 && $list[0]['name'] === 'Waivers E2E Former' && $list[1]['id'] === $again['id'] && $list[2]['children'] === 1 && $list[0]['current'],
+  'signatures lists all three, newest first');
 
 $msg = CRM_Core_TokenSmarty::render(['text' => '{waiver.copyUrl}|{waiver.goodThrough}|{waiver.recordHash}'], ['activityId' => $s['id']]);
 $check(str_contains($msg['text'], 'civicrm/waiver/copy') && str_contains($msg['text'], 'It is good through')

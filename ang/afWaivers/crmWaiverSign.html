@@ -1,0 +1,45 @@
+<div class="crm-waivers-sign" ng-if="$ctrl.state.text">
+  <fieldset ng-if=":: $ctrl.state.text.ask_emergency">
+    <legend>{{:: $ctrl.ts('Emergency contact') }}</legend>
+    <div class="crm-waivers-fields">
+      <label>{{:: $ctrl.ts('Name') }} <input type="text" class="crm-form-text" name="emergency_name" ng-model="$ctrl.state.data.emergency_name" required></label>
+      <label>{{:: $ctrl.ts('Phone') }} <input type="tel" class="crm-form-text" name="emergency_phone" ng-model="$ctrl.state.data.emergency_phone" required></label>
+    </div>
+  </fieldset>
+  <label class="crm-waivers-check" ng-if=":: !$ctrl.state.text.ask_dob">
+    <input type="checkbox" name="of_age" ng-model="$ctrl.state.data.of_age"> {{:: $ctrl.ts('I am %1 or older', {1: $ctrl.state.text.adult_age}) }}
+  </label>
+
+  <div ng-if=":: $ctrl.state.text.guardian_clauses.length">
+    <label class="crm-waivers-check">
+      <input type="checkbox" id="crm-waivers-has-children" ng-model="$ctrl.state.signingForChildren" ng-change="$ctrl.toggleChildren()">
+      {{:: $ctrl.ts("I'm also signing for my children under %1", {1: $ctrl.state.text.adult_age}) }}
+    </label>
+    <div id="crm-waivers-children" ng-if="$ctrl.state.signingForChildren">
+      <ol class="crm-waivers-clauses">
+        <li ng-repeat="c in $ctrl.state.text.guardian_clauses">
+          <h3>{{:: c.number }}. {{:: c.title }}</h3>
+          <p class="crm-waivers-text">{{:: c.text }}</p>
+          <label class="crm-waivers-initial">{{:: $ctrl.ts('Initials') }}
+            <input type="text" class="crm-form-text" ng-model="$ctrl.state.data.initials[c.number]" data-clause="{{:: c.number }}" data-guardian maxlength="8" autocomplete="off" required>
+          </label>
+        </li>
+      </ol>
+      <div class="crm-waivers-fields crm-waivers-child" ng-repeat="k in $ctrl.children()">
+        <label>{{:: $ctrl.ts("Child's full name") }} <input type="text" class="crm-form-text" data-child="name" ng-model="k.name"></label>
+        <label>{{:: $ctrl.ts("Child's date of birth") }} <input type="date" class="crm-form-date" data-child="dob" ng-model="k.dob" ng-model-options="{timezone: 'UTC'}"></label>
+      </div>
+      <button type="button" class="btn btn-secondary" id="crm-waivers-add-child" ng-click="$ctrl.addChild()" ng-if="$ctrl.state.data.children.length < $ctrl.state.text.max_children">{{:: $ctrl.ts('Add a child') }}</button>
+    </div>
+  </div>
+
+  <fieldset>
+    <legend>{{:: $ctrl.ts('Sign') }}</legend>
+    <p><strong class="crm-waivers-text">{{:: $ctrl.state.text.agreement }}</strong></p>
+    <label>{{:: $ctrl.ts('Type your full name') }}
+      <input type="text" class="crm-form-text crm-waivers-signature" name="signature" ng-model="$ctrl.state.data.signature" autocomplete="off" required>
+    </label>
+    <label class="crm-waivers-check"><input type="checkbox" name="agree" ng-model="$ctrl.state.data.agree"> {{:: $ctrl.ts('I agree') }}</label>
+  </fieldset>
+  <p class="crm-waivers-muted">{{:: $ctrl.ts('Version %1', {1: $ctrl.state.text.version}) }}</p>
+</div>

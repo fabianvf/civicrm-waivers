@@ -61,7 +61,12 @@ function waivers_civicrm_container(\Symfony\Component\DependencyInjection\Contai
   $container->findDefinition('dispatcher')
     ->addMethodCall('addListener', ['civi.token.list', 'waivers_token_list'])
     ->addMethodCall('addListener', ['civi.token.eval', 'waivers_token_eval'])
-    ->addMethodCall('addListener', ['civi.afform.input_types', 'waivers_afform_input_types']);
+    ->addMethodCall('addListener', ['civi.afform.input_types', 'waivers_afform_input_types'])
+    // Signing in FormBuilder forms (Civi\Waivers\AfformSigning). Submit
+    // runs after FormBuilder's own save (0), so the signer's contact exists.
+    ->addMethodCall('addListener', ['civi.afform.validate', [\Civi\Waivers\AfformSigning::class, 'validate']])
+    ->addMethodCall('addListener', ['civi.afform.submit', [\Civi\Waivers\AfformSigning::class, 'submit'], -100])
+    ->addMethodCall('addListener', ['civi.afform_admin.metadata', [\Civi\Waivers\AfformSigning::class, 'adminMetadata']]);
 }
 
 /**
