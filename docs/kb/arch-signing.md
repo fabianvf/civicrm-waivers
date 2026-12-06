@@ -54,7 +54,8 @@ live in the API, never only in the browser.
   possible option, not built.
 - **CSS and JS load through `extensionsURL`.** A site whose extensions
   directory isn't web-served at that URL gets a page whose submit does
-  nothing. (The CCC site links its `files/civicrm/ext` there.)
+  nothing. That is the site's setup to fix, not this extension's: every
+  extension with assets needs it.
 - `Waiver.signatures` returns at most `limit` rows (200 by default).
 
 ## VERIFY
