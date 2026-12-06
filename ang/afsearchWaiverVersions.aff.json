@@ -1,0 +1,7 @@
+{
+  "type": "search",
+  "title": "Waiver versions",
+  "description": "A waiver's versions, newest first (managed/Admin.mgd.php). Opened from the list of waivers with ?waiver_id=N.",
+  "server_route": "civicrm/admin/waiver/versions",
+  "permission": ["administer waivers"]
+}

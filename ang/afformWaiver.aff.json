@@ -1,0 +1,9 @@
+{
+  "type": "form",
+  "title": "Waiver settings",
+  "description": "A waiver's settings: what it is called and the rules for signing it. Its wording is in its versions.",
+  "server_route": "civicrm/admin/waiver",
+  "permission": ["administer waivers"],
+  "submit_enabled": true,
+  "redirect": "civicrm/admin/waivers"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "search",
+  "title": "Waivers",
+  "description": "Every waiver, with links to its settings, versions, signatures and signing page (managed/Admin.mgd.php).",
+  "server_route": "civicrm/admin/waivers",
+  "permission": ["administer waivers"]
+}

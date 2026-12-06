@@ -1,0 +1,22 @@
+<af-form ctrl="afform">
+  <af-entity type="Waiver" name="Waiver1" label="Waiver" actions="{create: true, update: true}" security="RBAC" url-autofill="1" />
+  <fieldset af-fieldset="Waiver1" class="af-container" af-title="The waiver">
+    <af-field name="title" defn="{help_post: 'What signers see it called.'}" />
+    <af-field name="name" defn="{help_post: 'Lowercase letters, numbers, - and _. Its signing page is civicrm/waiver?name= followed by this. Links and other code use it, so change it with care.'}" />
+    <af-field name="description" />
+    <af-field name="is_active" />
+  </fieldset>
+  <fieldset af-fieldset="Waiver1" class="af-container" af-title="Who signs">
+    <af-field name="adult_age" />
+    <af-field name="max_children" />
+    <af-field name="ask_dob" />
+    <af-field name="ask_phone" />
+    <af-field name="ask_emergency" />
+    <af-field name="record_ip" />
+  </fieldset>
+  <fieldset af-fieldset="Waiver1" class="af-container" af-title="How long a signature lasts">
+    <af-field name="expires" />
+    <af-field name="timezone" />
+  </fieldset>
+  <button class="af-button btn btn-primary" crm-icon="fa-check" ng-click="afform.submit()">Save</button>
+</af-form>

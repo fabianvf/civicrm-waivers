@@ -1,0 +1,7 @@
+{
+  "type": "search",
+  "title": "Waiver signatures",
+  "description": "Who has signed each waiver, newest first (managed/Admin.mgd.php).",
+  "server_route": "civicrm/waiver/signatures",
+  "permission": ["view waiver signatures"]
+}

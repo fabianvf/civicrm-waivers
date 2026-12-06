@@ -45,6 +45,12 @@ return [
         'key' => 'id',
         'on_delete' => 'RESTRICT',
       ],
+      'pseudoconstant' => [
+        'table' => 'civicrm_waiver',
+        'key_column' => 'id',
+        'name_column' => 'name',
+        'label_column' => 'title',
+      ],
     ],
     'version' => [
       'title' => E::ts('Version'),

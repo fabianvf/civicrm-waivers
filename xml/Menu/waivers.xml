@@ -15,4 +15,10 @@
     <access_arguments>*always allow*</access_arguments>
     <is_public>true</is_public>
   </item>
+  <item>
+    <path>civicrm/admin/waiver/version</path>
+    <page_callback>CRM_Waivers_Form_Version</page_callback>
+    <title>Waiver version</title>
+    <access_arguments>administer waivers</access_arguments>
+  </item>
 </menu>

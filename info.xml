@@ -46,6 +46,10 @@
     <format>26.10.3</format>
     <angularModule>crmWaivers</angularModule>
   </civix>
+  <requires>
+    <ext>org.civicrm.afform</ext>
+    <ext>org.civicrm.search_kit</ext>
+  </requires>
   <mixins>
     <mixin>mgd-php@2.0.0</mixin>
     <mixin>scan-classes@1.0.0</mixin>
@@ -53,6 +57,7 @@
     <mixin>smarty@1.0.3</mixin>
     <mixin>entity-types-php@2.0.0</mixin>
     <mixin>menu-xml@1.0.0</mixin>
+    <mixin>afform-entity-php@1.0.0</mixin>
   </mixins>
   <upgrader>CiviMix\Schema\Waivers\AutomaticUpgrader</upgrader>
 </extension>
