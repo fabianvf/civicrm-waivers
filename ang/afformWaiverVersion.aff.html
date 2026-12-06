@@ -1,0 +1,19 @@
+<af-form ctrl="afform">
+  <af-entity type="WaiverVersion" name="WaiverVersion1" label="Version" actions="{create: true, update: true}" security="RBAC" url-autofill="1" />
+  <div class="help">Saving without a start date keeps a draft you can change. Giving it a start date publishes it: from then on it can never be changed or deleted, and it takes over on that day.</div>
+  <fieldset af-fieldset="WaiverVersion1" class="af-container" af-title="Version">
+    <af-field name="waiver_id" defn="{input_type: 'Select', required: true}" />
+    <af-field name="version" />
+    <af-field name="title" />
+    <af-field name="intro" defn="{input_attrs: {rows: 4}}" />
+  </fieldset>
+  <fieldset af-fieldset="WaiverVersion1" class="af-container" af-title="Clauses">
+    <af-field name="clauses" defn="{label: 'Clauses everyone initials', input_type: 'WaiverClauses'}" />
+    <af-field name="guardian_clauses" defn="{label: 'Clauses for a parent or guardian signing for children', help_pre: 'They come after the others, and only those signing for children initial them.', input_type: 'WaiverClauses'}" />
+  </fieldset>
+  <fieldset af-fieldset="WaiverVersion1" class="af-container" af-title="Signing">
+    <af-field name="agreement" defn="{input_attrs: {rows: 3}}" />
+    <af-field name="starts" defn="{label: 'Publish, starting on'}" />
+  </fieldset>
+  <button class="af-button btn btn-primary" crm-icon="fa-check" ng-click="afform.submit()">Save</button>
+</af-form>

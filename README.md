@@ -63,13 +63,15 @@ Then give anonymous (and authenticated) users the permission
    details to ask, whether to keep the signer's IP address and browser,
    how long a signature lasts, the time zone dates are counted in, and how
    long to keep signatures (see "How long signatures are kept").
-2. **Versions > New version**: the heading, an introduction, the clauses,
-   the clauses for guardians, and the agreement above the signature. Type
-   each clause as a line `## Title` followed by its text. Save it as a
-   draft as often as you like.
+2. **Versions > New version**: the heading, an introduction, the clauses
+   everyone initials, the clauses only a parent or guardian initials, and
+   the agreement above the signature. Add, reorder and remove clauses as
+   you go, and save it as a draft as often as you like. It's a FormBuilder
+   form, so you can change its layout.
 3. **Publish** by giving the version a start date. From then on it can't
    change. On that date it replaces the previous version; signatures made
-   under the previous one keep pointing at it.
+   under the previous one keep pointing at it. **New version from this**
+   starts a draft from a published version's wording.
 4. Link people to the **signing page**. Their signed copy opens from the
    link in their email.
 5. **Signatures** lists who has signed, with when their signature runs

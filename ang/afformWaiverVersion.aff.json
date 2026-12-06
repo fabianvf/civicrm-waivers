@@ -1,0 +1,9 @@
+{
+  "type": "form",
+  "title": "Waiver version",
+  "description": "Write a waiver's wording. New: #?waiver_id=N; a draft: #?WaiverVersion1=N. Published versions can't change; they open at civicrm/admin/waiver/version/view.",
+  "server_route": "civicrm/admin/waiver/version",
+  "permission": ["administer waivers"],
+  "submit_enabled": true,
+  "redirect": "civicrm/admin/waiver/versions#?waiver_id=[WaiverVersion1.0.waiver_id]"
+}

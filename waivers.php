@@ -60,7 +60,20 @@ function waivers_civicrm_permission(array &$permissions): void {
 function waivers_civicrm_container(\Symfony\Component\DependencyInjection\ContainerBuilder $container): void {
   $container->findDefinition('dispatcher')
     ->addMethodCall('addListener', ['civi.token.list', 'waivers_token_list'])
-    ->addMethodCall('addListener', ['civi.token.eval', 'waivers_token_eval']);
+    ->addMethodCall('addListener', ['civi.token.eval', 'waivers_token_eval'])
+    ->addMethodCall('addListener', ['civi.afform.input_types', 'waivers_afform_input_types']);
+}
+
+/**
+ * The "Waiver clauses" input type, for WaiverVersion's clause lists in
+ * FormBuilder (ang/afformWaiverVersion.aff.html).
+ */
+function waivers_afform_input_types(\Civi\Core\Event\GenericHookEvent $e): void {
+  $e->inputTypes['WaiverClauses'] = [
+    'label' => E::ts('Waiver clauses'),
+    'template' => '~/afWaivers/inputType/WaiverClauses.html',
+    'admin_template' => '~/afWaivers/inputType/WaiverClausesAdmin.html',
+  ];
 }
 
 /**

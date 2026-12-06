@@ -67,9 +67,9 @@ return [
     $field('starts', E::ts('In force from'), ['empty_value' => E::ts('Draft')]),
     $field('created_date', E::ts('Written'), ['format' => 'dateformatshortdate']),
     ['type' => 'buttons', 'label' => '', 'size' => 'btn-xs', 'links' => [
-      $link(E::ts('Edit'), 'civicrm/admin/waiver/version?reset=1&id=[id]', 'fa-pencil', ['condition' => ['starts', 'IS EMPTY']]),
-      $link(E::ts('Read'), 'civicrm/admin/waiver/version?reset=1&id=[id]', 'fa-eye', ['condition' => ['starts', 'IS NOT EMPTY']]),
-      $link(E::ts('New version from this'), 'civicrm/admin/waiver/version?reset=1&waiver_id=[waiver_id]&from=[id]', 'fa-copy'),
+      $link(E::ts('Edit'), 'civicrm/admin/waiver/version#?WaiverVersion1=[id]', 'fa-pencil', ['condition' => ['starts', 'IS EMPTY']]),
+      $link(E::ts('Read'), 'civicrm/admin/waiver/version/view?id=[id]', 'fa-eye'),
+      $link(E::ts('New version from this'), 'civicrm/admin/waiver/version/view?from=[id]', 'fa-copy'),
     ]],
   ], ['sort' => [['starts', 'DESC'], ['id', 'DESC']], 'noResultsText' => E::ts('No versions yet.')]),
 

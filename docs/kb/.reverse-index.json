@@ -26,12 +26,6 @@
    ],
    "tests": []
   },
-  "CRM/Waivers/Form/Version.php": {
-   "articles": [
-    "arch-admin"
-   ],
-   "tests": []
-  },
   "CRM/Waivers/Page/Copy.php": {
    "articles": [
     "arch-signing"
@@ -41,6 +35,12 @@
   "CRM/Waivers/Page/Sign.php": {
    "articles": [
     "arch-signing"
+   ],
+   "tests": []
+  },
+  "CRM/Waivers/Page/Version.php": {
+   "articles": [
+    "arch-admin"
    ],
    "tests": []
   },
@@ -86,12 +86,6 @@
    ],
    "tests": []
   },
-  "Civi/Waivers/ClauseText.php": {
-   "articles": [
-    "arch-admin"
-   ],
-   "tests": []
-  },
   "Civi/Waivers/Rules.php": {
    "articles": [
     "arch-records"
@@ -110,13 +104,55 @@
    ],
    "tests": []
   },
+  "afformEntities/WaiverVersion.php": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afWaivers.ang.php": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afWaivers.js": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afWaivers/afWaiverClauses.component.js": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afWaivers/afWaiverClauses.html": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afWaivers/inputType/WaiverClauses.html": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
+  "ang/afWaivers/inputType/WaiverClausesAdmin.html": {
+   "articles": [
+    "arch-admin"
+   ],
+   "tests": []
+  },
   "ang/afformWaiver.aff.html": {
    "articles": [
     "arch-admin"
    ],
    "tests": []
   },
-  "ang/afformWaiver.aff.json": {
+  "ang/afformWaiverVersion.aff.html": {
    "articles": [
     "arch-admin"
    ],
@@ -128,31 +164,13 @@
    ],
    "tests": []
   },
-  "ang/afsearchWaiverSignatures.aff.json": {
-   "articles": [
-    "arch-admin"
-   ],
-   "tests": []
-  },
   "ang/afsearchWaiverVersions.aff.html": {
    "articles": [
     "arch-admin"
    ],
    "tests": []
   },
-  "ang/afsearchWaiverVersions.aff.json": {
-   "articles": [
-    "arch-admin"
-   ],
-   "tests": []
-  },
   "ang/afsearchWaivers.aff.html": {
-   "articles": [
-    "arch-admin"
-   ],
-   "tests": []
-  },
-  "ang/afsearchWaivers.aff.json": {
    "articles": [
     "arch-admin"
    ],
@@ -206,12 +224,6 @@
    ],
    "tests": []
   },
-  "templates/CRM/Waivers/Form/Version.tpl": {
-   "articles": [
-    "arch-admin"
-   ],
-   "tests": []
-  },
   "templates/CRM/Waivers/Page/Copy.tpl": {
    "articles": [
     "arch-signing"
@@ -221,6 +233,12 @@
   "templates/CRM/Waivers/Page/Sign.tpl": {
    "articles": [
     "arch-signing"
+   ],
+   "tests": []
+  },
+  "templates/CRM/Waivers/Page/Version.tpl": {
+   "articles": [
+    "arch-admin"
    ],
    "tests": []
   },

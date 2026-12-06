@@ -1,0 +1,12 @@
+<ol class="af-waiver-clauses">
+  <li ng-repeat="clause in $ctrl.clauses()">
+    <div class="form-inline">
+      <input class="crm-form-text" ng-model="clause.title" placeholder="{{:: $ctrl.ts('Title') }}" aria-label="{{:: $ctrl.ts('Title') }}" ng-disabled="$ctrl.disabled" required>
+      <button type="button" class="btn btn-xs btn-default" ng-click="$ctrl.move($index, -1)" ng-disabled="$first || $ctrl.disabled" title="{{:: $ctrl.ts('Move up') }}"><i class="crm-i fa-arrow-up" role="img" aria-hidden="true"></i></button>
+      <button type="button" class="btn btn-xs btn-default" ng-click="$ctrl.move($index, 1)" ng-disabled="$last || $ctrl.disabled" title="{{:: $ctrl.ts('Move down') }}"><i class="crm-i fa-arrow-down" role="img" aria-hidden="true"></i></button>
+      <button type="button" class="btn btn-xs btn-danger" ng-click="$ctrl.remove($index)" ng-disabled="$ctrl.disabled" title="{{:: $ctrl.ts('Remove') }}"><i class="crm-i fa-trash" role="img" aria-hidden="true"></i></button>
+    </div>
+    <textarea class="crm-form-textarea" rows="4" ng-model="clause.text" placeholder="{{:: $ctrl.ts('What the signer agrees to') }}" aria-label="{{:: $ctrl.ts('Text') }}" ng-disabled="$ctrl.disabled" required></textarea>
+  </li>
+</ol>
+<button type="button" class="btn btn-sm btn-secondary" ng-click="$ctrl.add()" ng-disabled="$ctrl.disabled"><i class="crm-i fa-plus" role="img" aria-hidden="true"></i> {{:: $ctrl.ts('Add a clause') }}</button>

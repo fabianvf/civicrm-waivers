@@ -6,8 +6,10 @@ covers:
   - Civi/Api4/WaiverVersion.php
   - Civi/Api4/Action/Waiver/*
   - Civi/Waivers/Signing.php
-  - CRM/Waivers/Page/*
-  - templates/CRM/Waivers/Page/*
+  - CRM/Waivers/Page/Sign.php
+  - CRM/Waivers/Page/Copy.php
+  - templates/CRM/Waivers/Page/Sign.tpl
+  - templates/CRM/Waivers/Page/Copy.tpl
   - js/sign.js
   - xml/Menu/waivers.xml
 see_also:

@@ -1,5 +1,5 @@
 <div af-fieldset="">
   <af-field name="waiver_id" defn="{label: 'Waiver', input_type: 'Select'}" />
-  <p ng-if="routeParams.waiver_id"><a class="btn btn-primary" ng-href="{{ crmUrl('civicrm/admin/waiver/version', {reset: 1, waiver_id: routeParams.waiver_id}) }}"><i class="crm-i fa-plus" role="img" aria-hidden="true"></i> New version</a></p>
+  <p ng-if="routeParams.waiver_id"><a class="btn btn-primary" ng-href="{{ crmUrl('civicrm/admin/waiver/version') + '#?waiver_id=' + routeParams.waiver_id }}"><i class="crm-i fa-plus" role="img" aria-hidden="true"></i> New version</a></p>
   <crm-search-display-table search-name="waiver_versions" display-name="waiver_versions_table"></crm-search-display-table>
 </div>
