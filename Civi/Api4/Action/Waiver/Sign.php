@@ -83,7 +83,7 @@ class Sign extends AbstractAction {
 
   public function _run(Result $result) {
     $w = Signing::waiver($this->name);
-    $v = $w ? \CRM_Waivers_BAO_WaiverVersion::current((int) $w['id']) : NULL;
+    $v = $w ? \CRM_Waivers_BAO_WaiverVersion::current($w) : NULL;
     Signing::check($v, E::ts('This waiver is not open for signing.'));
     $kids = array_values(array_filter(array_map(fn($k) => array_map(fn($x) => trim((string) $x), (array) $k), $this->children), fn($k) => ($k['name'] ?? '') !== ''));
     $withGuardian = (bool) $kids;

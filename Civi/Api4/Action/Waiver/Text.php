@@ -27,7 +27,7 @@ class Text extends AbstractAction {
 
   public function _run(Result $result) {
     $w = Signing::waiver($this->name);
-    $v = $w ? \CRM_Waivers_BAO_WaiverVersion::current((int) $w['id']) : NULL;
+    $v = $w ? \CRM_Waivers_BAO_WaiverVersion::current($w) : NULL;
     if (!$v) {
       return;
     }

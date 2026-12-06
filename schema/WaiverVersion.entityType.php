@@ -90,10 +90,10 @@ return [
     ],
     'starts' => [
       'title' => E::ts('Starts'),
-      'sql_type' => 'datetime',
+      'sql_type' => 'date',
       'input_type' => 'Select Date',
-      'description' => E::ts('When this wording takes over. Empty: a draft. Setting it publishes the version, which then cannot change.'),
-      'input_attrs' => ['format_type' => 'activityDateTime'],
+      'description' => E::ts("The day this wording takes over, in the waiver's time zone. Empty: a draft. Setting it publishes the version, which then cannot change."),
+      'input_attrs' => ['format_type' => 'activityDate'],
     ],
     'text_hash' => [
       'title' => E::ts('Text hash'),

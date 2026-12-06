@@ -56,7 +56,7 @@ $text = [
 $draft = WaiverVersion::create(FALSE)->setValues($text)->execute()->single();
 $check(Waiver::text(FALSE)->setName('waivers-e2e')->execute()->count() === 0, 'a waiver with only a draft has nothing to sign');
 
-WaiverVersion::update(FALSE)->addWhere('id', '=', $draft['id'])->addValue('starts', 'now')->execute();
+WaiverVersion::update(FALSE)->addWhere('id', '=', $draft['id'])->addValue('starts', CRM_Waivers_BAO_Waiver::today($w))->execute();
 $t = Waiver::text(FALSE)->setName('waivers-e2e')->execute()->single();
 $check($t['hash'] === Rules::hash($text, FALSE) && $t['guardian_hash'] === Rules::hash($text, TRUE), 'publishing records the text hashes');
 $check(array_column($t['guardian_clauses'], 'number') === [3], 'guardian clauses are numbered after the others');
@@ -112,7 +112,10 @@ $record = \Civi\Api4\Activity::get(FALSE)->addSelect('waiver_signature.record')-
 \Civi\Api4\Activity::update(FALSE)->addWhere('id', '=', $s['id'])->addValue('waiver_signature.record', str_replace('"AB"', '"XY"', $record))->execute();
 $check(!CRM_Waivers_Page_Copy::load((int) $s['id'])['record_intact'], 'an edited signature shows as changed');
 
-$v2 = WaiverVersion::create(FALSE)->setValues(['version' => '2', 'intro' => 'New wording.', 'starts' => 'now'] + $text)->execute()->single();
+$tomorrow = (new DateTime(CRM_Waivers_BAO_Waiver::today($w)))->modify('+1 day')->format('Y-m-d');
+WaiverVersion::create(FALSE)->setValues(['version' => 'later', 'starts' => $tomorrow] + $text)->execute();
+$check(Waiver::text(FALSE)->setName('waivers-e2e')->execute()->single()['version'] === '1', 'a version starting tomorrow does not take over today');
+$v2 = WaiverVersion::create(FALSE)->setValues(['version' => '2', 'intro' => 'New wording.', 'starts' => CRM_Waivers_BAO_Waiver::today($w)] + $text)->execute()->single();
 $check(Waiver::text(FALSE)->setName('waivers-e2e')->execute()->single()['version'] === '2', 'a newer version takes over');
 $refused(fn() => $sign(), 'changed while you were reading', 'a signature against the old version');
 $check(CRM_Waivers_Page_Copy::load((int) $again['id'])['text_intact'], 'old signatures still verify against their own version');

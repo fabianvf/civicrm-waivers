@@ -46,12 +46,14 @@ final class CRM_Waivers_BAO_WaiverVersion extends CRM_Waivers_DAO_WaiverVersion 
   }
 
   /**
-   * The version of a waiver in force now: the latest that has started.
+   * The version of a waiver in force today, in the waiver's time zone: the
+   * latest that has started. Dates rather than times, because the web and
+   * the command line can run in different time zones.
    */
-  public static function current(int $waiverId): ?array {
+  public static function current(array $waiver): ?array {
     return \Civi\Api4\WaiverVersion::get(FALSE)
-      ->addWhere('waiver_id', '=', $waiverId)
-      ->addWhere('starts', '<=', 'now')
+      ->addWhere('waiver_id', '=', $waiver['id'])
+      ->addWhere('starts', '<=', CRM_Waivers_BAO_Waiver::today($waiver))
       ->addOrderBy('starts', 'DESC')
       ->addOrderBy('id', 'DESC')
       ->execute()->first();
