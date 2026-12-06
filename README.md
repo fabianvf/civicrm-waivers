@@ -1,12 +1,127 @@
-# waivers
-(*FIXME: In one or two paragraphs, describe what the extension does and why one would download it. *)
+# Waivers for CiviCRM
 
-This is an [extension for CiviCRM](https://docs.civicrm.org/sysadmin/en/latest/customize/extensions/), licensed under [AGPL-3.0](LICENSE.txt).
+Online waivers (releases, acknowledgments of risk, consent forms) that
+people sign on your site, kept in CiviCRM.
 
-## Getting Started
+- Each waiver has versions of its wording. A version can't be changed or
+  deleted once it is published, so every signature points at exactly the
+  text that was signed. New wording is a new version, and you can schedule
+  when it takes over.
+- Signers initial every clause, give their details, type their name and
+  tick "I agree". A parent or guardian can sign for children, with extra
+  clauses only they initial.
+- Each signature is an activity on the signer's contact. It holds the whole
+  signed record and a SHA-256 hash of it, and the version holds a hash of
+  its text, so anyone can check later that neither has changed.
+- The signer is emailed a link to their signed copy. The email is a
+  scheduled reminder you can reword.
+- Signatures can last forever, to the end of the year, to a date each year
+  (like the end of a season), or for a period (like a year from signing).
 
-(* FIXME: Where would a new user navigate to get started? What changes would they see? *)
+It was written for the [Carolina Climbers Coalition](https://carolinaclimbers.org),
+whose landowners need every climber to sign before they climb, and is
+meant to be useful to anyone.
 
-## Known Issues
+**This is not legal advice, and it ships no legal text.** The wording is
+yours to write with your lawyer. Whether a waiver like this holds up, and
+what it may say, depends on where you are: in many places a release from
+liability for negligent injury isn't enforceable at all, and only an
+acknowledgment of risk is. The extension is the signing process; the
+wording and the settings are yours.
 
-(* FIXME *)
+Status: alpha. Used on one site's test install so far.
+
+## Requirements
+
+CiviCRM 6.21 or later, with FormBuilder and SearchKit (both ship with
+CiviCRM). PHP 8.1 or later. It only uses CiviCRM's own pages, so it should
+work the same on Drupal, WordPress, Joomla or Standalone; so far it has
+only been tried on Drupal 11.
+
+## Install
+
+Put this folder in your CiviCRM extensions directory as `waivers` and
+enable it:
+
+    cd <extensions directory>
+    git clone https://github.com/fabianvf/civicrm-waivers.git waivers
+    cv ext:enable waivers
+
+Then give anonymous (and authenticated) users the permission
+**Waivers: sign**, so the public can use the signing page.
+
+## Use
+
+**Administer > Waivers** lists your waivers.
+
+1. **New waiver**: its title, a name for its address (the signing page is
+   `civicrm/waiver?name=<name>`), and how signing works: the age of
+   majority, how many children someone can sign for (0 for none), which
+   details to ask, whether to keep the signer's IP address and browser,
+   how long a signature lasts, and the time zone dates are counted in.
+2. **Versions > New version**: the heading, an introduction, the clauses,
+   the clauses for guardians, and the agreement above the signature. Type
+   each clause as a line `## Title` followed by its text. Save it as a
+   draft as often as you like.
+3. **Publish** by giving the version a start date. From then on it can't
+   change. On that date it replaces the previous version; signatures made
+   under the previous one keep pointing at it.
+4. Link people to the **signing page**. Their signed copy opens from the
+   link in their email.
+5. **Signatures** lists who has signed, with when their signature runs
+   out.
+
+Permissions: **Waivers: sign**, **Waivers: see who signed**, and
+**Waivers: administer** (implied by "administer CiviCRM").
+
+### What a signature records
+
+The activity "Waiver signed" on the signer, with:
+
+- the version signed and the last day the signature is good for,
+- the children signed for,
+- the signed record: the waiver, version and text hash, when it was signed
+  (with the UTC offset), what the signer typed (name, email, date of
+  birth, phone, emergency contact), each clause's initials, the typed
+  signature, and, if the waiver keeps them, the IP address and browser,
+- a SHA-256 hash of that record.
+
+The signed copy page checks both hashes again and says if either the text
+or the record has changed since signing.
+
+The signer is matched to an existing contact by your site's unsupervised
+dedupe rule, or added as a new one. An existing contact's details are left
+as they are; what the signer typed is in the record.
+
+### Email tokens
+
+In messages about a signature: `{waiver.copyUrl}`, a link to the signed
+copy (good for 25 years, signed with your site's key: rotating CiviCRM's
+JWT key breaks the links already sent), and `{waiver.goodThrough}`.
+
+### API
+
+APIv4 entities `Waiver` and `WaiverVersion`, and three actions for sites
+that draw their own signing form:
+
+- `Waiver.text`: the version in force, with numbered clauses and the two
+  hashes a signature must be made against (with and without the guardian
+  clauses).
+- `Waiver.sign`: records a signature, or refuses it with a message meant
+  for the signer.
+- `Waiver.signatures`: who has signed, newest first.
+
+## Development
+
+    tests/unit.sh                 # unit tests, in a throwaway PHP container
+    cv scr tests/e2e.php          # end to end, on a site with this enabled
+
+The unit tests need no CiviCRM. The end-to-end script makes its own waiver
+and test contacts, checks what is refused and what is kept, and deletes
+them; don't run it on a site with real signers.
+
+`AGENTS.md` and `docs/kb/` hold how it works and why.
+
+## License
+
+AGPL-3.0, like CiviCRM.
