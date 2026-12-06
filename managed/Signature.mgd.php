@@ -23,6 +23,7 @@ $records = [
       'label' => E::ts('Waiver signed'),
       'icon' => 'fa-file-signature',
       'is_reserved' => TRUE,
+      'is_active' => TRUE,
       'description' => E::ts('Signed a waiver online.'),
     ], 'match' => ['option_group_id', 'name']],
   ],
