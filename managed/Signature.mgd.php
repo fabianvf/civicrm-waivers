@@ -102,7 +102,8 @@ $records[] = [
     'subject' => E::ts('Your signed {activity.subject}'),
     'body_html' => '<p>' . E::ts('Hi %1,', [1 => '{contact.first_name}']) . '</p>'
       . '<p>' . E::ts('Thanks for signing. Keep this email: it links to your signed copy.') . '</p>'
-      . '<p><a href="{waiver.copyUrl}">' . E::ts('Your signed %1', [1 => '{activity.subject}']) . '</a>. {waiver.goodThrough}</p>',
+      . '<p><a href="{waiver.copyUrl}">' . E::ts('Your signed %1', [1 => '{activity.subject}']) . '</a>. {waiver.goodThrough}</p>'
+      . '<p><small>' . E::ts("Your signature's fingerprint (SHA-256): %1. The signed copy shows the same one; if they ever differ, the copy has been changed.", [1 => '{waiver.recordHash}']) . '</small></p>',
     'is_active' => TRUE,
   ], 'match' => ['name']],
 ];

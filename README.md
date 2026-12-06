@@ -12,9 +12,12 @@ people sign on your site, kept in CiviCRM.
   clauses only they initial.
 - Each signature is an activity on the signer's contact. It holds the whole
   signed record and a SHA-256 hash of it, and the version holds a hash of
-  its text, so anyone can check later that neither has changed.
-- The signer is emailed a link to their signed copy. The email is a
-  scheduled reminder you can reword.
+  its text. The signed copy checks both, so a change made through CiviCRM
+  shows.
+- The signer is emailed a link to their signed copy and the signature's
+  hash. Someone with access to the database could change a record and
+  recompute its hash; they can't change the hash in the signer's inbox.
+  The email is a scheduled reminder you can reword.
 - Signatures can last forever, to the end of the year, to a date each year
   (like the end of a season), or for a period (like a year from signing).
 
@@ -87,7 +90,10 @@ The activity "Waiver signed" on the signer, with:
 - a SHA-256 hash of that record.
 
 The signed copy page checks both hashes again and says if either the text
-or the record has changed since signing.
+or the record has changed since signing. That catches changes made
+through CiviCRM. It can't catch someone who edits the database and
+recomputes the hash, which is why the signer's email carries the hash
+too: compare it with the one on the copy.
 
 The signer is matched to an existing contact by your site's unsupervised
 dedupe rule, or added as a new one. An existing contact's details are left
@@ -97,7 +103,8 @@ as they are; what the signer typed is in the record.
 
 In messages about a signature: `{waiver.copyUrl}`, a link to the signed
 copy (good for 25 years, signed with your site's key: rotating CiviCRM's
-JWT key breaks the links already sent), and `{waiver.goodThrough}`.
+JWT key breaks the links already sent), `{waiver.goodThrough}`, and
+`{waiver.recordHash}`, the signature's SHA-256.
 
 ### API
 

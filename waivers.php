@@ -70,7 +70,8 @@ function waivers_token_list(\Civi\Token\Event\TokenRegisterEvent $e): void {
   if (in_array('activityId', $e->getTokenProcessor()->getContextValues('schema')[0] ?? [], TRUE)) {
     $e->entity('waiver')
       ->register('copyUrl', E::ts('Link to the signed copy'))
-      ->register('goodThrough', E::ts('"It is good through <date>." (empty if it never runs out)'));
+      ->register('goodThrough', E::ts('"It is good through <date>." (empty if it never runs out)'))
+      ->register('recordHash', E::ts("The signature's SHA-256, for the signer to keep"));
   }
 }
 
@@ -88,12 +89,18 @@ function waivers_token_eval(\Civi\Token\Event\TokenValueEvent $e): void {
       $row->format('text/plain')->tokens('waiver', 'copyUrl', CRM_Waivers_Page_Copy::url($id));
       $row->format('text/html')->tokens('waiver', 'copyUrl', htmlspecialchars(CRM_Waivers_Page_Copy::url($id)));
     }
-    if (in_array('goodThrough', $used, TRUE)) {
-      $expires = \Civi\Api4\Activity::get(FALSE)->addSelect('waiver_signature.expires')->addWhere('id', '=', $id)
-        ->execute()->first()['waiver_signature.expires'] ?? NULL;
-      $text = $expires ? E::ts('It is good through %1.', [1 => CRM_Utils_Date::customFormat($expires, '%B %E, %Y')]) : '';
-      $row->format('text/plain')->tokens('waiver', 'goodThrough', $text);
-      $row->format('text/html')->tokens('waiver', 'goodThrough', htmlspecialchars($text));
+    $a = \Civi\Api4\Activity::get(FALSE)->addSelect('waiver_signature.expires', 'waiver_signature.record_hash')
+      ->addWhere('id', '=', $id)->execute()->first() ?? [];
+    $expires = $a['waiver_signature.expires'] ?? NULL;
+    $values = [
+      'goodThrough' => $expires ? E::ts('It is good through %1.', [1 => CRM_Utils_Date::customFormat($expires, '%B %E, %Y')]) : '',
+      // In the signer's hands, this is what someone who can edit the
+      // database can't quietly rewrite along with the record.
+      'recordHash' => (string) ($a['waiver_signature.record_hash'] ?? ''),
+    ];
+    foreach (array_intersect_key($values, array_flip($used)) as $name => $text) {
+      $row->format('text/plain')->tokens('waiver', $name, $text);
+      $row->format('text/html')->tokens('waiver', $name, htmlspecialchars($text));
     }
   }
 }

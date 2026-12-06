@@ -105,8 +105,9 @@ $check($a[0] === $a[1], 'signing again with the same email finds the same contac
 $list = Waiver::signatures(FALSE)->setName('waivers-e2e')->execute();
 $check($list->count() === 2 && $list[0]['id'] === $again['id'] && $list[1]['children'] === 1 && $list[0]['current'], 'signatures lists both, newest first');
 
-$msg = CRM_Core_TokenSmarty::render(['text' => '{waiver.copyUrl}|{waiver.goodThrough}'], ['activityId' => $s['id']]);
-$check(str_contains($msg['text'], 'civicrm/waiver/copy') && str_contains($msg['text'], 'It is good through'), 'the email tokens render');
+$msg = CRM_Core_TokenSmarty::render(['text' => '{waiver.copyUrl}|{waiver.goodThrough}|{waiver.recordHash}'], ['activityId' => $s['id']]);
+$check(str_contains($msg['text'], 'civicrm/waiver/copy') && str_contains($msg['text'], 'It is good through')
+  && str_ends_with($msg['text'], '|' . $copy['record_hash']), 'the email tokens render, the hash the same as the copy\'s');
 
 $record = \Civi\Api4\Activity::get(FALSE)->addSelect('waiver_signature.record')->addWhere('id', '=', $s['id'])->execute()->single()['waiver_signature.record'];
 \Civi\Api4\Activity::update(FALSE)->addWhere('id', '=', $s['id'])->addValue('waiver_signature.record', str_replace('"AB"', '"XY"', $record))->execute();
